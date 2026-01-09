@@ -98,6 +98,11 @@ function App() {
                 <GamePage />
               </ProtectedRoute>
             } />
+            <Route path="/proposals" element={
+              <ProtectedRoute>
+                <ProposalsPage />
+              </ProtectedRoute>
+            } />
           </Routes>
         </BrowserRouter>
         <Toaster position="top-right" richColors />

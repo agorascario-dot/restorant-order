@@ -128,6 +128,14 @@ const LobbyPage = () => {
           </div>
           
           <div className="flex items-center gap-6">
+            <button
+              onClick={() => navigate("/proposals")}
+              className="flex items-center gap-2 text-[#A0A0A0] hover:text-[#D4AF37] transition-colors"
+              data-testid="proposals-link"
+            >
+              <HelpCircle className="w-4 h-4" />
+              <span className="hidden sm:inline">Proponi Domande</span>
+            </button>
             <div className="flex items-center gap-2 text-[#A0A0A0]">
               <Trophy className="w-4 h-4 text-[#D4AF37]" />
               <span>{user?.wins || 0} vittorie</span>

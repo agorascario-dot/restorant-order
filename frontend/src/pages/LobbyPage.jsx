@@ -4,7 +4,7 @@ import { useAuth } from "@/App";
 import { toast } from "sonner";
 import { 
   Crown, LogOut, Plus, Users, Swords, Scroll, 
-  RefreshCw, Shield, Trophy, GraduationCap 
+  RefreshCw, Shield, Trophy, GraduationCap, HelpCircle 
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

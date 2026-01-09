@@ -1,4 +1,4 @@
-# Imperium Trivia - PRD
+# Status Trivia - PRD
 
 ## Problema Originale
 Gioco misto tra Risiko e Trivial Pursuit con territori da conquistare. Quando si attacca, il difensore riceve una domanda trivia. Se risponde correttamente, l'attacco viene respinto. Se sbaglia, l'attaccante conquista il territorio.
@@ -18,6 +18,7 @@ Gioco misto tra Risiko e Trivial Pursuit con territori da conquistare. Quando si
 - [x] Attacco con domande trivia
 - [x] Conquista territori
 - [x] WebSocket per real-time
+- [x] 131 domande trivia (75 generali + 56 elementari)
 
 ## Architettura
 - **Backend**: FastAPI + MongoDB + WebSocket

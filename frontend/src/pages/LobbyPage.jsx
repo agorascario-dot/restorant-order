@@ -124,7 +124,7 @@ const LobbyPage = () => {
         <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
           <div className="flex items-center gap-3">
             <Crown className="w-8 h-8 text-[#D4AF37]" />
-            <span className="font-cinzel text-xl text-[#D4AF37]">Imperium Trivia</span>
+            <span className="font-cinzel text-xl text-[#D4AF37]">Status Trivia</span>
           </div>
           
           <div className="flex items-center gap-6">

@@ -102,7 +102,7 @@ const AuthPage = () => {
           {/* Logo */}
           <div className="text-center mb-8">
             <Crown className="w-12 h-12 text-[#D4AF37] mx-auto mb-4" />
-            <h1 className="font-cinzel text-2xl text-gold-gradient">Imperium Trivia</h1>
+            <h1 className="font-cinzel text-2xl text-gold-gradient">Status Trivia</h1>
           </div>
 
           <Tabs defaultValue="login" className="w-full">

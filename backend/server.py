@@ -27,7 +27,7 @@ db = client[os.environ['DB_NAME']]
 JWT_SECRET = os.environ.get('JWT_SECRET', 'imperium-trivia-secret-key-2024')
 JWT_ALGORITHM = "HS256"
 
-app = FastAPI(title="Imperium Trivia API")
+app = FastAPI(title="Status Trivia API")
 api_router = APIRouter(prefix="/api")
 security = HTTPBearer()
 

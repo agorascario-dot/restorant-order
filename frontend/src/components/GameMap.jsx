@@ -34,10 +34,14 @@ const GameMap = ({ territories, players, selectedTerritory, onTerritoryClick, cu
     return playerIndex >= 0 ? PLAYER_COLORS[playerIndex] : "#E6D5AC";
   };
 
-  // Check if territory is attackable (adjacent logic simplified - all enemy territories are attackable)
+  // Check if territory is attackable (must be adjacent and enemy-owned)
   const isAttackable = (territory) => {
     if (!selectedTerritory) return false;
-    return territory.owner_id !== currentPlayerId;
+    if (territory.owner_id === currentPlayerId) return false;
+    
+    // Check adjacency
+    const adjacentTerritories = selectedTerritory.adjacent || [];
+    return adjacentTerritories.includes(territory.id);
   };
 
   // Check if territory is owned by current player

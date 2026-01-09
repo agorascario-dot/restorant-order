@@ -708,6 +708,11 @@ async def initiate_attack(game_id: str, data: AttackRequest, user: dict = Depend
     if attacker_territory["troops"] < 2:
         raise HTTPException(status_code=400, detail="Not enough troops to attack")
     
+    # Validate adjacency - territories must be neighbors
+    adjacent_territories = attacker_territory.get("adjacent", [])
+    if data.defender_territory not in adjacent_territories:
+        raise HTTPException(status_code=400, detail="Territories are not adjacent - you can only attack neighboring territories")
+    
     # Get a random question
     question = await db.questions.aggregate([
         {"$match": {"difficulty": state["question_mode"]}},

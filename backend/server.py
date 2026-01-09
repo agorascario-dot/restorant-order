@@ -108,6 +108,26 @@ class Question(BaseModel):
     correct_answer: int
     difficulty: str  # "generale" or "elementari"
 
+class QuestionProposal(BaseModel):
+    category: str
+    question: str
+    options: List[str]
+    correct_answer: int
+    difficulty: str  # "generale" or "elementari"
+
+class QuestionProposalResponse(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str
+    category: str
+    question: str
+    options: List[str]
+    correct_answer: int
+    difficulty: str
+    status: str  # "pending", "approved", "rejected"
+    proposed_by: str
+    proposed_by_username: str
+    created_at: str
+
 class AttackRequest(BaseModel):
     game_id: str
     attacker_territory: str

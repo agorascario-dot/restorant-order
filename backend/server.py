@@ -149,6 +149,35 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
 
 PLAYER_COLORS = ["#C41E3A", "#1E90FF", "#228B22", "#FFD700", "#9932CC", "#FF8C00", "#00CED1", "#FF1493"]
 
+# Definizione adiacenze tra territori (grafo di connessioni)
+TERRITORY_ADJACENCIES = {
+    "roma": ["gallia", "carthago", "sardinia", "sicilia", "pannonia"],
+    "carthago": ["roma", "hispania", "numidia", "sardinia", "sicilia"],
+    "alexandria": ["aegyptus", "creta", "cyprus", "syria", "arabia"],
+    "byzantium": ["thracia", "syria", "cyprus", "dacia"],
+    "hispania": ["lusitania", "gallia", "carthago"],
+    "gallia": ["britannia", "hispania", "roma", "germania", "pannonia"],
+    "britannia": ["gallia", "germania"],
+    "germania": ["britannia", "gallia", "pannonia", "dacia"],
+    "aegyptus": ["alexandria", "numidia", "arabia"],
+    "syria": ["byzantium", "cyprus", "alexandria", "arabia"],
+    "dacia": ["germania", "pannonia", "thracia", "byzantium"],
+    "arabia": ["aegyptus", "syria", "alexandria"],
+    "numidia": ["carthago", "aegyptus", "sicilia"],
+    "thracia": ["dacia", "byzantium", "creta"],
+    "pannonia": ["roma", "gallia", "germania", "dacia"],
+    "lusitania": ["hispania"],
+    "sardinia": ["roma", "carthago", "sicilia"],
+    "sicilia": ["roma", "carthago", "sardinia", "numidia", "creta"],
+    "creta": ["sicilia", "alexandria", "thracia", "cyprus"],
+    "cyprus": ["creta", "byzantium", "syria", "alexandria"],
+}
+
+def get_adjacent_territories(territory_id: str, active_territories: List[str]) -> List[str]:
+    """Get adjacent territories that are currently in play"""
+    all_adjacent = TERRITORY_ADJACENCIES.get(territory_id, [])
+    return [t for t in all_adjacent if t in active_territories]
+
 def generate_territories(num_players: int) -> List[Dict]:
     """Generate fantasy Roman territories based on player count"""
     base_territories = [
@@ -184,6 +213,9 @@ def generate_territories(num_players: int) -> List[Dict]:
     all_territories = base_territories + extra_territories
     selected = all_territories[:min(total_territories, len(all_territories))]
     
+    # Get list of active territory IDs
+    active_ids = [t["id"] for t in selected]
+    
     return [
         {
             "id": t["id"],
@@ -191,7 +223,8 @@ def generate_territories(num_players: int) -> List[Dict]:
             "owner_id": None,
             "troops": 1,
             "x": t["x"],
-            "y": t["y"]
+            "y": t["y"],
+            "adjacent": get_adjacent_territories(t["id"], active_ids)
         }
         for t in selected
     ]

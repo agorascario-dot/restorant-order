@@ -1,0 +1,142 @@
+{
+  "identity": {
+    "name": "Imperium Trivia",
+    "mission": "Conquer the world through knowledge and strategy.",
+    "tone": "Epic, Strategic, Imperial, Competitive",
+    "aesthetic": "Modern Roman Empire - Dark Mode with Gold & Marble Accents"
+  },
+  "typography": {
+    "headings": {
+      "fontFamily": "Cinzel, serif",
+      "weights": ["400", "700", "900"],
+      "usage": "Page titles, modal headers, victory announcements"
+    },
+    "body": {
+      "fontFamily": "Lato, sans-serif",
+      "weights": ["400", "700"],
+      "usage": "Game rules, questions, chat, UI labels"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#0F0F10",
+        "foreground": "#F2F2F2",
+        "description": "Deep Onyx - Main background"
+      },
+      "secondary": {
+        "DEFAULT": "#8B0000",
+        "foreground": "#FFFFFF",
+        "description": "Imperial Red - Attacks, Danger, Primary Actions"
+      },
+      "accent": {
+        "DEFAULT": "#D4AF37",
+        "foreground": "#000000",
+        "description": "Roman Gold - Borders, Highlights, Victory, Wealth"
+      },
+      "muted": {
+        "DEFAULT": "#2A2A2A",
+        "foreground": "#A0A0A0",
+        "description": "Stone Grey - Secondary backgrounds, disabled states"
+      },
+      "card": {
+        "DEFAULT": "#1A1A1A",
+        "foreground": "#F2F2F2",
+        "description": "Dark Marble - Panels and Cards"
+      },
+      "map": {
+        "land": "#E6D5AC",
+        "water": "#1E3A5F",
+        "border": "#5C4033",
+        "description": "Parchment & Deep Sea"
+      }
+    },
+    "gradients": {
+      "gold_sheen": "linear-gradient(135deg, #D4AF37 0%, #F7E7CE 50%, #D4AF37 100%)",
+      "imperial_red": "linear-gradient(to bottom, #8B0000, #5C0000)",
+      "dark_stone": "linear-gradient(to bottom, #2A2A2A, #1A1A1A)"
+    }
+  },
+  "visual_enhancers": {
+    "textures": {
+      "marble": "url('https://images.pexels.com/photos/2881281/pexels-photo-2881281.jpeg')",
+      "parchment": "url('https://images.unsplash.com/photo-1618385418700-35dc948cdeec?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxhbmNpZW50JTIwcGFyY2htZW50JTIwcGFwZXIlMjB0ZXh0dXJlJTIwbWFwfGVufDB8fHx8MTc2Nzk5MjQ1NHww&ixlib=rb-4.1.0&q=85')",
+      "noise": "url('data:image/svg+xml;base64,...')" 
+    },
+    "borders": {
+      "gold_trim": "1px solid #D4AF37",
+      "stone_edge": "2px solid #3A3A3A"
+    },
+    "shadows": {
+      "deep": "0 10px 30px -10px rgba(0,0,0,0.8)",
+      "glow_gold": "0 0 15px rgba(212, 175, 55, 0.3)"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-gradient-to-b from-red-900 to-red-950 border border-red-700 text-white hover:brightness-110 shadow-lg uppercase tracking-widest font-cinzel",
+      "secondary": "bg-transparent border border-yellow-600 text-yellow-500 hover:bg-yellow-900/20 uppercase tracking-widest font-cinzel",
+      "icon": "p-2 rounded-full bg-stone-800 hover:bg-stone-700 border border-stone-600 text-yellow-500"
+    },
+    "cards": {
+      "base": "bg-stone-950/90 backdrop-blur-md border border-yellow-900/30 rounded-sm shadow-2xl",
+      "header": "border-b border-yellow-900/30 p-4 bg-black/40"
+    },
+    "inputs": {
+      "base": "bg-black/50 border border-stone-700 focus:border-yellow-600 text-stone-200 placeholder:text-stone-600 rounded-sm"
+    }
+  },
+  "layout_strategies": {
+    "lobby": "Grand Hall - Centered content, massive typography, animated background (particles/dust).",
+    "game_board": "War Room - Full screen map, floating HUD panels (glassmorphism with stone texture), distinct player zones.",
+    "modal": "The Arena - Center stage, dimmed background, dramatic entrance animations."
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.pexels.com/photos/2881281/pexels-photo-2881281.jpeg",
+      "map_texture": "https://images.unsplash.com/photo-1618385418700-35dc948cdeec?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHxhbmNpZW50JTIwcGFyY2htZW50JTIwcGFwZXIlMjB0ZXh0dXJlJTIwbWFwfGVufDB8fHx8MTc2Nzk5MjQ1NHww&ixlib=rb-4.1.0&q=85",
+      "helmet_icon": "https://images.unsplash.com/photo-1714668083990-837cc1834d64?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwyfHxyb21hbiUyMGxlZ2lvbmFyeSUyMGhlbG1ldCUyMGljb258ZW58MHx8fHwxNzY3OTkyNDg1fDA&ixlib=rb-4.1.0&q=85"
+    },
+    "icons": {
+      "library": "lucide-react",
+      "mappings": {
+        "attack": "Swords",
+        "defense": "Shield",
+        "knowledge": "Scroll",
+        "settings": "Settings",
+        "user": "User",
+        "trophy": "Trophy"
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' for icons.",
+    "Use 'Cinzel' font for all headings (import from Google Fonts).",
+    "Implement a 'GameMap' component using SVG paths for territories.",
+    "Use the 'parchment' texture for the map background.",
+    "Ensure the 'BattleModal' feels high-stakes (red/gold theme).",
+    "Use 'framer-motion' for dice rolls and card flips.",
+    "Maintain the 'Dark Mode' aesthetic throughout the app.",
+    "Use 'sonner' for in-game notifications (turn changes, attacks)."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use 'sonner' for toasts. Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ]
+}

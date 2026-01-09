@@ -6,6 +6,7 @@ import LandingPage from "@/pages/LandingPage";
 import AuthPage from "@/pages/AuthPage";
 import LobbyPage from "@/pages/LobbyPage";
 import GamePage from "@/pages/GamePage";
+import ProposalsPage from "@/pages/ProposalsPage";
 
 // Auth Context
 const AuthContext = createContext(null);

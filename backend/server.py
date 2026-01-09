@@ -898,6 +898,120 @@ async def get_random_question(difficulty: str = "generale"):
     del q["_id"]
     return q
 
+@api_router.post("/questions/propose", response_model=QuestionProposalResponse)
+async def propose_question(data: QuestionProposal, user: dict = Depends(get_current_user)):
+    """Propose a new question for the community"""
+    if len(data.options) != 4:
+        raise HTTPException(status_code=400, detail="Must have exactly 4 options")
+    
+    if data.correct_answer < 0 or data.correct_answer > 3:
+        raise HTTPException(status_code=400, detail="Correct answer must be 0-3")
+    
+    if data.difficulty not in ["generale", "elementari"]:
+        raise HTTPException(status_code=400, detail="Difficulty must be 'generale' or 'elementari'")
+    
+    valid_categories = ["Storia", "Geografia", "Scienza", "Arte", "Sport"]
+    if data.category not in valid_categories:
+        raise HTTPException(status_code=400, detail=f"Category must be one of: {', '.join(valid_categories)}")
+    
+    proposal_id = str(uuid.uuid4())
+    proposal_doc = {
+        "id": proposal_id,
+        "category": data.category,
+        "question": data.question,
+        "options": data.options,
+        "correct_answer": data.correct_answer,
+        "difficulty": data.difficulty,
+        "status": "pending",
+        "proposed_by": user["id"],
+        "proposed_by_username": user["username"],
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    
+    await db.question_proposals.insert_one(proposal_doc)
+    
+    return QuestionProposalResponse(**proposal_doc)
+
+@api_router.get("/questions/proposals", response_model=List[QuestionProposalResponse])
+async def list_proposals(status: str = "pending"):
+    """List question proposals"""
+    proposals = await db.question_proposals.find(
+        {"status": status}, 
+        {"_id": 0}
+    ).sort("created_at", -1).to_list(100)
+    return proposals
+
+@api_router.get("/questions/my-proposals", response_model=List[QuestionProposalResponse])
+async def my_proposals(user: dict = Depends(get_current_user)):
+    """Get current user's proposals"""
+    proposals = await db.question_proposals.find(
+        {"proposed_by": user["id"]}, 
+        {"_id": 0}
+    ).sort("created_at", -1).to_list(100)
+    return proposals
+
+@api_router.post("/questions/proposals/{proposal_id}/approve")
+async def approve_proposal(proposal_id: str, user: dict = Depends(get_current_user)):
+    """Approve a question proposal and add it to the game"""
+    proposal = await db.question_proposals.find_one({"id": proposal_id}, {"_id": 0})
+    if not proposal:
+        raise HTTPException(status_code=404, detail="Proposal not found")
+    
+    if proposal["status"] != "pending":
+        raise HTTPException(status_code=400, detail="Proposal already processed")
+    
+    # Add to questions collection
+    question_doc = {
+        "id": str(uuid.uuid4()),
+        "category": proposal["category"],
+        "question": proposal["question"],
+        "options": proposal["options"],
+        "correct_answer": proposal["correct_answer"],
+        "difficulty": proposal["difficulty"],
+        "contributed_by": proposal["proposed_by_username"]
+    }
+    await db.questions.insert_one(question_doc)
+    
+    # Update proposal status
+    await db.question_proposals.update_one(
+        {"id": proposal_id},
+        {"$set": {"status": "approved"}}
+    )
+    
+    return {"message": "Question approved and added to the game"}
+
+@api_router.post("/questions/proposals/{proposal_id}/reject")
+async def reject_proposal(proposal_id: str, user: dict = Depends(get_current_user)):
+    """Reject a question proposal"""
+    proposal = await db.question_proposals.find_one({"id": proposal_id}, {"_id": 0})
+    if not proposal:
+        raise HTTPException(status_code=404, detail="Proposal not found")
+    
+    if proposal["status"] != "pending":
+        raise HTTPException(status_code=400, detail="Proposal already processed")
+    
+    await db.question_proposals.update_one(
+        {"id": proposal_id},
+        {"$set": {"status": "rejected"}}
+    )
+    
+    return {"message": "Question rejected"}
+
+@api_router.get("/questions/stats")
+async def question_stats():
+    """Get statistics about questions"""
+    total = await db.questions.count_documents({})
+    generale = await db.questions.count_documents({"difficulty": "generale"})
+    elementari = await db.questions.count_documents({"difficulty": "elementari"})
+    pending_proposals = await db.question_proposals.count_documents({"status": "pending"})
+    
+    return {
+        "total_questions": total,
+        "generale": generale,
+        "elementari": elementari,
+        "pending_proposals": pending_proposals
+    }
+
 # ==================== WEBSOCKET ====================
 
 @app.websocket("/ws/{game_id}/{token}")

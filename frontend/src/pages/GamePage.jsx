@@ -251,12 +251,15 @@ const GamePage = () => {
 
   // Waiting room
   if (gameState?.status === "waiting") {
+    const isUserHost = gameState.host_id === user?.id;
+    console.log("Debug WaitingRoom:", { host_id: gameState.host_id, user_id: user?.id, isHost: isUserHost });
     return (
       <WaitingRoom
         gameState={gameState}
-        isHost={gameState.host_id === user?.id}
+        isHost={isUserHost}
         onStart={handleStartGame}
         onLeave={() => navigate("/lobby")}
+        currentUserId={user?.id}
       />
     );
   }

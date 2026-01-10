@@ -407,7 +407,7 @@ const GamePage = () => {
 };
 
 // Waiting Room Component
-const WaitingRoom = ({ gameState, isHost, onStart, onLeave }) => (
+const WaitingRoom = ({ gameState, isHost, onStart, onLeave, currentUserId }) => (
   <div className="min-h-screen hero-bg flex items-center justify-center">
     <div className="card-roman p-8 max-w-md w-full animate-scale-in">
       <div className="text-center mb-6">
@@ -427,7 +427,10 @@ const WaitingRoom = ({ gameState, isHost, onStart, onLeave }) => (
               style={{ backgroundColor: player.color }}
             />
             <span className="text-[#F2F2F2]">{player.username}</span>
-            {index === 0 && (
+            {player.id === currentUserId && (
+              <span className="text-xs text-[#D4AF37] ml-1">(tu)</span>
+            )}
+            {player.id === gameState.host_id && (
               <Crown className="w-4 h-4 text-[#D4AF37] ml-auto" />
             )}
           </div>

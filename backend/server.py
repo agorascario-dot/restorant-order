@@ -566,6 +566,29 @@ async def list_games():
         for g in games
     ]
 
+@api_router.get("/games/my-games", response_model=List[GameResponse])
+async def my_games(user: dict = Depends(get_current_user)):
+    """Get games where current user is a player"""
+    games = await db.games.find(
+        {"players.id": user["id"], "status": {"$in": ["waiting", "playing"]}},
+        {"_id": 0}
+    ).to_list(100)
+    return [
+        GameResponse(
+            id=g["id"],
+            name=g["name"],
+            host_id=g["host_id"],
+            host_username=g["host_username"],
+            max_players=g["max_players"],
+            current_players=len(g["players"]),
+            question_mode=g["question_mode"],
+            status=g["status"],
+            is_private=g["is_private"],
+            created_at=g["created_at"]
+        )
+        for g in games
+    ]
+
 @api_router.post("/games/{game_id}/join", response_model=GameResponse)
 async def join_game(game_id: str, user: dict = Depends(get_current_user)):
     game = await db.games.find_one({"id": game_id}, {"_id": 0})

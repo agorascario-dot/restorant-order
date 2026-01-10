@@ -424,6 +424,36 @@ const GamePage = () => {
     }
   }, [isMyTurn, gameState?.status, turnStarted, gameState?.bonus_answered]);
 
+  // Move troops
+  const handleMoveTroops = async (fromId, toId, troops) => {
+    try {
+      const response = await fetch(`${API_URL}/api/games/${gameId}/move-troops`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          from_territory: fromId,
+          to_territory: toId,
+          troops: troops
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        toast.success(`Truppe spostate da ${data.from.name} a ${data.to.name}!`);
+        setShowMoveTroops(false);
+        fetchGameState();
+      } else {
+        const data = await response.json();
+        toast.error(data.detail || "Errore nello spostamento");
+      }
+    } catch (error) {
+      toast.error("Errore di connessione");
+    }
+  };
+
   // Loading state
   if (loading) {
     return (

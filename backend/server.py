@@ -1081,7 +1081,8 @@ async def end_turn(game_id: str, user: dict = Depends(get_current_user)):
             "territories": state["territories"],
             "bonus_answered": False,
             "bonus_question": None,
-            "pending_bonus_troop": False
+            "pending_bonus_troop": False,
+            "troops_moved": False
         }}
     )
     

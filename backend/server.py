@@ -870,6 +870,126 @@ async def submit_answer(game_id: str, data: AnswerRequest, user: dict = Depends(
     
     return {"result": result, "state": state}
 
+# ==================== BONUS QUESTION ROUTES ====================
+
+class PlaceTroopRequest(BaseModel):
+    territory_id: str
+
+@api_router.get("/games/{game_id}/bonus-question")
+async def get_bonus_question(game_id: str, user: dict = Depends(get_current_user)):
+    """Get a bonus question at the start of turn"""
+    state = await db.game_states.find_one({"id": game_id}, {"_id": 0})
+    if not state:
+        raise HTTPException(status_code=404, detail="Game not found")
+    
+    current_player = state["players"][state["current_turn"]]
+    if current_player["id"] != user["id"]:
+        raise HTTPException(status_code=403, detail="Not your turn")
+    
+    # Check if bonus question already answered this turn
+    if state.get("bonus_answered"):
+        raise HTTPException(status_code=400, detail="Bonus question already answered this turn")
+    
+    # Get a random question
+    question = await db.questions.aggregate([
+        {"$match": {"difficulty": state["question_mode"]}},
+        {"$sample": {"size": 1}}
+    ]).to_list(1)
+    
+    if not question:
+        raise HTTPException(status_code=500, detail="No questions available")
+    
+    question = question[0]
+    del question["_id"]
+    
+    # Store bonus question in state
+    await db.game_states.update_one(
+        {"id": game_id},
+        {"$set": {"bonus_question": question, "bonus_answered": False}}
+    )
+    
+    return {
+        "question": {
+            "id": question["id"],
+            "category": question["category"],
+            "question": question["question"],
+            "options": question["options"]
+        }
+    }
+
+@api_router.post("/games/{game_id}/bonus-answer")
+async def answer_bonus_question(game_id: str, data: AnswerRequest, user: dict = Depends(get_current_user)):
+    """Answer the bonus question"""
+    state = await db.game_states.find_one({"id": game_id}, {"_id": 0})
+    if not state:
+        raise HTTPException(status_code=404, detail="Game not found")
+    
+    current_player = state["players"][state["current_turn"]]
+    if current_player["id"] != user["id"]:
+        raise HTTPException(status_code=403, detail="Not your turn")
+    
+    if not state.get("bonus_question"):
+        raise HTTPException(status_code=400, detail="No bonus question active")
+    
+    if state.get("bonus_answered"):
+        raise HTTPException(status_code=400, detail="Bonus question already answered")
+    
+    question = state["bonus_question"]
+    is_correct = data.answer == question["correct_answer"]
+    
+    # Update state
+    update_data = {
+        "bonus_answered": True,
+        "bonus_question": None,
+        "pending_bonus_troop": is_correct  # If correct, player can place a troop
+    }
+    
+    await db.game_states.update_one(
+        {"id": game_id},
+        {"$set": update_data}
+    )
+    
+    return {
+        "correct": is_correct,
+        "correct_answer": question["correct_answer"],
+        "earned_troop": is_correct
+    }
+
+@api_router.post("/games/{game_id}/place-bonus-troop")
+async def place_bonus_troop(game_id: str, data: PlaceTroopRequest, user: dict = Depends(get_current_user)):
+    """Place the earned bonus troop on a territory"""
+    state = await db.game_states.find_one({"id": game_id}, {"_id": 0})
+    if not state:
+        raise HTTPException(status_code=404, detail="Game not found")
+    
+    current_player = state["players"][state["current_turn"]]
+    if current_player["id"] != user["id"]:
+        raise HTTPException(status_code=403, detail="Not your turn")
+    
+    if not state.get("pending_bonus_troop"):
+        raise HTTPException(status_code=400, detail="No bonus troop to place")
+    
+    # Find territory
+    territory = next((t for t in state["territories"] if t["id"] == data.territory_id), None)
+    if not territory:
+        raise HTTPException(status_code=400, detail="Territory not found")
+    
+    if territory["owner_id"] != user["id"]:
+        raise HTTPException(status_code=400, detail="You don't own this territory")
+    
+    # Add troop
+    territory["troops"] += 1
+    
+    await db.game_states.update_one(
+        {"id": game_id},
+        {"$set": {
+            "territories": state["territories"],
+            "pending_bonus_troop": False
+        }}
+    )
+    
+    return {"message": "Troop placed", "territory": territory["name"], "new_troops": territory["troops"]}
+
 @api_router.post("/games/{game_id}/end-turn")
 async def end_turn(game_id: str, user: dict = Depends(get_current_user)):
     state = await db.game_states.find_one({"id": game_id}, {"_id": 0})

@@ -811,41 +811,67 @@ async def submit_answer(game_id: str, data: AnswerRequest, user: dict = Depends(
     question = battle["question"]
     is_correct = data.answer == question["correct_answer"]
     
-    result = {
-        "correct": is_correct,
-        "correct_answer": question["correct_answer"],
-        "attacker_wins": not is_correct
-    }
+    attacker_territory = next(t for t in state["territories"] if t["id"] == battle["attacker_territory"])
+    defender_territory = next(t for t in state["territories"] if t["id"] == battle["defender_territory"])
     
-    # Update territories based on result
-    if not is_correct:
-        # Attacker wins - conquer territory
-        attacker_territory = next(t for t in state["territories"] if t["id"] == battle["attacker_territory"])
-        defender_territory = next(t for t in state["territories"] if t["id"] == battle["defender_territory"])
+    territory_conquered = False
+    
+    if is_correct:
+        # Defender wins - attacker loses 1 troop
+        attacker_territory["troops"] -= 1
+        result = {
+            "correct": True,
+            "correct_answer": question["correct_answer"],
+            "attacker_wins": False,
+            "territory_conquered": False,
+            "message": "Difesa riuscita! L'attaccante perde 1 truppa.",
+            "attacker_troops_left": attacker_territory["troops"],
+            "defender_troops_left": defender_territory["troops"]
+        }
+    else:
+        # Attacker wins - defender loses 1 troop
+        defender_territory["troops"] -= 1
         
-        # Transfer troops
-        troops_to_move = attacker_territory["troops"] - 1
-        defender_territory["owner_id"] = battle["attacker_id"]
-        defender_territory["troops"] = troops_to_move
-        attacker_territory["troops"] = 1
+        # Check if territory is conquered (0 troops)
+        if defender_territory["troops"] <= 0:
+            territory_conquered = True
+            # Transfer 1 troop from attacker to conquered territory
+            troops_to_move = min(attacker_territory["troops"] - 1, 1)
+            if troops_to_move < 1:
+                troops_to_move = 1
+                attacker_territory["troops"] = 1
+            else:
+                attacker_territory["troops"] -= troops_to_move
+            
+            defender_territory["owner_id"] = battle["attacker_id"]
+            defender_territory["troops"] = troops_to_move
+            
+            # Update player territories
+            for player in state["players"]:
+                player["territories"] = [t["id"] for t in state["territories"] if t["owner_id"] == player["id"]]
+            
+            # Check for winner
+            for player in state["players"]:
+                if len(player["territories"]) == len(state["territories"]):
+                    state["winner_id"] = player["id"]
+                    state["status"] = "finished"
+                    await db.users.update_one({"id": player["id"]}, {"$inc": {"wins": 1}})
+                    break
+            
+            # Check for eliminated players
+            for player in state["players"]:
+                if len(player["territories"]) == 0:
+                    player["is_connected"] = False
         
-        # Update player territories
-        for player in state["players"]:
-            player["territories"] = [t["id"] for t in state["territories"] if t["owner_id"] == player["id"]]
-        
-        # Check for winner
-        for player in state["players"]:
-            if len(player["territories"]) == len(state["territories"]):
-                state["winner_id"] = player["id"]
-                state["status"] = "finished"
-                # Update user stats
-                await db.users.update_one({"id": player["id"]}, {"$inc": {"wins": 1}})
-                break
-        
-        # Check for eliminated players
-        for player in state["players"]:
-            if len(player["territories"]) == 0:
-                player["is_connected"] = False
+        result = {
+            "correct": False,
+            "correct_answer": question["correct_answer"],
+            "attacker_wins": True,
+            "territory_conquered": territory_conquered,
+            "message": "Territorio conquistato!" if territory_conquered else f"Il difensore perde 1 truppa! ({defender_territory['troops']} rimaste)",
+            "attacker_troops_left": attacker_territory["troops"],
+            "defender_troops_left": defender_territory["troops"]
+        }
     
     # Clear battle
     state["current_battle"] = None

@@ -317,11 +317,110 @@ const GamePage = () => {
       if (!response.ok) {
         const data = await response.json();
         toast.error(data.detail || "Errore nel terminare il turno");
+      } else {
+        // Reset turn state for next player
+        setTurnStarted(false);
+        setBonusQuestion(null);
+        setBonusResult(null);
+        setPendingBonusTroop(false);
+        fetchGameState();
       }
     } catch (error) {
       toast.error("Errore di connessione");
     }
   };
+
+  // Fetch bonus question at start of turn
+  const fetchBonusQuestion = async () => {
+    try {
+      const response = await fetch(`${API_URL}/api/games/${gameId}/bonus-question`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setBonusQuestion(data.question);
+        setTurnStarted(true);
+      } else {
+        // Bonus question already answered or error
+        setTurnStarted(true);
+      }
+    } catch (error) {
+      console.error("Error fetching bonus question:", error);
+      setTurnStarted(true);
+    }
+  };
+
+  // Answer bonus question
+  const handleBonusAnswer = async (answer) => {
+    try {
+      const response = await fetch(`${API_URL}/api/games/${gameId}/bonus-answer`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          game_id: gameId,
+          question_id: bonusQuestion?.id,
+          answer
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setBonusResult(data);
+        
+        if (data.earned_troop) {
+          setPendingBonusTroop(true);
+          toast.success("Risposta corretta! Scegli dove posizionare la truppa bonus.");
+        } else {
+          // Wrong answer - close modal after delay
+          setTimeout(() => {
+            setBonusQuestion(null);
+            setBonusResult(null);
+          }, 2500);
+        }
+      }
+    } catch (error) {
+      toast.error("Errore di connessione");
+    }
+  };
+
+  // Place bonus troop
+  const handlePlaceBonusTroop = async (territoryId) => {
+    try {
+      const response = await fetch(`${API_URL}/api/games/${gameId}/place-bonus-troop`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ territory_id: territoryId })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        toast.success(`Truppa posizionata su ${data.territory}! (${data.new_troops} truppe)`);
+        setBonusQuestion(null);
+        setBonusResult(null);
+        setPendingBonusTroop(false);
+        fetchGameState();
+      } else {
+        const data = await response.json();
+        toast.error(data.detail || "Errore nel posizionamento");
+      }
+    } catch (error) {
+      toast.error("Errore di connessione");
+    }
+  };
+
+  // Show bonus question when it's my turn and turn hasn't started
+  useEffect(() => {
+    if (isMyTurn && gameState?.status === "playing" && !turnStarted && !gameState?.bonus_answered) {
+      fetchBonusQuestion();
+    }
+  }, [isMyTurn, gameState?.status, turnStarted, gameState?.bonus_answered]);
 
   // Loading state
   if (loading) {

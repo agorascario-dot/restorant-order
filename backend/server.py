@@ -170,15 +170,16 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
 PLAYER_COLORS = ["#C41E3A", "#1E90FF", "#228B22", "#FFD700", "#9932CC", "#FF8C00", "#00CED1", "#FF1493"]
 
 # Definizione adiacenze tra territori (grafo di connessioni)
+# Per partite con pochi giocatori, i territori base sono tutti connessi tra loro
 TERRITORY_ADJACENCIES = {
-    "roma": ["gallia", "carthago", "sardinia", "sicilia", "pannonia"],
-    "carthago": ["roma", "hispania", "numidia", "sardinia", "sicilia"],
-    "alexandria": ["aegyptus", "creta", "cyprus", "syria", "arabia"],
-    "byzantium": ["thracia", "syria", "cyprus", "dacia"],
-    "hispania": ["lusitania", "gallia", "carthago"],
-    "gallia": ["britannia", "hispania", "roma", "germania", "pannonia"],
+    "roma": ["gallia", "carthago", "sardinia", "sicilia", "pannonia", "hispania", "alexandria", "byzantium"],
+    "carthago": ["roma", "hispania", "numidia", "sardinia", "sicilia", "gallia", "alexandria"],
+    "alexandria": ["aegyptus", "creta", "cyprus", "syria", "arabia", "roma", "carthago", "byzantium"],
+    "byzantium": ["thracia", "syria", "cyprus", "dacia", "roma", "alexandria", "gallia", "germania"],
+    "hispania": ["lusitania", "gallia", "carthago", "roma"],
+    "gallia": ["britannia", "hispania", "roma", "germania", "pannonia", "carthago", "byzantium"],
     "britannia": ["gallia", "germania"],
-    "germania": ["britannia", "gallia", "pannonia", "dacia"],
+    "germania": ["britannia", "gallia", "pannonia", "dacia", "byzantium"],
     "aegyptus": ["alexandria", "numidia", "arabia"],
     "syria": ["byzantium", "cyprus", "alexandria", "arabia"],
     "dacia": ["germania", "pannonia", "thracia", "byzantium"],

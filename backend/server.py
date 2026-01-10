@@ -653,7 +653,7 @@ async def start_game(game_id: str, user: dict = Depends(get_current_user)):
     for i, territory in enumerate(territories):
         player_idx = i % len(game["players"])
         territory["owner_id"] = game["players"][player_idx]["id"]
-        territory["troops"] = random.randint(1, 3)
+        territory["troops"] = random.randint(2, 4)
     
     # Create game state
     players_state = [

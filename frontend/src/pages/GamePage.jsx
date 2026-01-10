@@ -590,6 +590,17 @@ const GamePage = () => {
         players={gameState?.players || []}
         territories={gameState?.territories || []}
       />
+
+      {/* Bonus Question Modal */}
+      <BonusQuestionModal
+        isOpen={!!bonusQuestion && isMyTurn}
+        question={bonusQuestion}
+        onAnswer={handleBonusAnswer}
+        result={bonusResult}
+        territories={gameState?.territories?.filter(t => t.owner_id === user?.id) || []}
+        onPlaceTroop={handlePlaceBonusTroop}
+        pendingTroop={pendingBonusTroop}
+      />
     </div>
   );
 };

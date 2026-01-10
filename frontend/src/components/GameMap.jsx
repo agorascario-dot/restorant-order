@@ -49,8 +49,8 @@ const GameMap = ({ territories, players, selectedTerritory, onTerritoryClick, cu
 
   return (
     <div className="w-full h-full map-container relative overflow-hidden">
-      {/* Map Background Overlay */}
-      <div className="absolute inset-0 bg-[#0F0F10]/30" />
+      {/* Map Background Overlay - pointer-events-none per permettere click */}
+      <div className="absolute inset-0 bg-[#0F0F10]/30 pointer-events-none" />
       
       {/* SVG Map */}
       <svg

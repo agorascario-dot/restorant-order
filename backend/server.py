@@ -1011,11 +1011,6 @@ async def end_turn(game_id: str, user: dict = Depends(get_current_user)):
     state["current_turn"] = next_turn
     state["players"][next_turn]["is_turn"] = True
     
-    # Add reinforcement troop to a random territory
-    current_player_territories = [t for t in state["territories"] if t["owner_id"] == state["players"][next_turn]["id"]]
-    if current_player_territories:
-        random.choice(current_player_territories)["troops"] += 1
-    
     await db.game_states.update_one(
         {"id": game_id},
         {"$set": {

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Swords, Shield, CheckCircle, XCircle, Clock } from "lucide-react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,16 @@ const BattleModal = ({
 }) => {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
   const [answered, setAnswered] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  // Reset state when battle changes
+  useEffect(() => {
+    if (battle) {
+      setSelectedAnswer(null);
+      setAnswered(false);
+      setSubmitting(false);
+    }
+  }, [battle?.attacker_territory, battle?.defender_territory]);
 
   if (!battle) return null;
 
@@ -22,11 +32,18 @@ const BattleModal = ({
   const attackerTerritory = territories.find(t => t.id === battle.attacker_territory);
   const defenderTerritory = territories.find(t => t.id === battle.defender_territory);
 
-  const handleAnswerClick = (index) => {
-    if (answered || !isDefender) return;
+  const handleAnswerClick = async (index) => {
+    if (answered || !isDefender || submitting) return;
     setSelectedAnswer(index);
-    setAnswered(true);
-    onAnswer(index);
+    setSubmitting(true);
+    
+    try {
+      await onAnswer(index);
+      setAnswered(true);
+    } catch (error) {
+      console.error("Error submitting answer:", error);
+      setSubmitting(false);
+    }
   };
 
   const getAnswerStyle = (index) => {

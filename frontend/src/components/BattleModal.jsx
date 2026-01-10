@@ -162,18 +162,28 @@ const BattleModal = ({
                         DIFESA RIUSCITA!
                       </h3>
                       <p className="text-green-300">
-                        Hai risposto correttamente! Il territorio è salvo.
+                        {result.message || "L'attaccante perde 1 truppa!"}
                       </p>
+                      <div className="mt-3 flex justify-center gap-6 text-sm">
+                        <span className="text-red-400">Attaccante: {result.attacker_troops_left} 🛡️</span>
+                        <span className="text-green-400">Difensore: {result.defender_troops_left} 🛡️</span>
+                      </div>
                     </div>
                   ) : (
                     <div className="text-center">
                       <Swords className="w-16 h-16 text-red-500 mx-auto mb-3" />
                       <h3 className="font-cinzel text-red-400 text-2xl mb-2">
-                        TERRITORIO CONQUISTATO!
+                        {result.territory_conquered ? "TERRITORIO CONQUISTATO!" : "DIFESA FALLITA!"}
                       </h3>
                       <p className="text-red-300">
-                        Risposta sbagliata! Il nemico ha conquistato il territorio.
+                        {result.message || "Il difensore perde 1 truppa!"}
                       </p>
+                      {!result.territory_conquered && (
+                        <div className="mt-3 flex justify-center gap-6 text-sm">
+                          <span className="text-blue-400">Attaccante: {result.attacker_troops_left} 🛡️</span>
+                          <span className="text-red-400">Difensore: {result.defender_troops_left} 🛡️</span>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

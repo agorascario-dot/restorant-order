@@ -31,6 +31,7 @@ const LobbyPage = () => {
   const navigate = useNavigate();
   const { user, token, logout } = useAuth();
   const [games, setGames] = useState([]);
+  const [myGames, setMyGames] = useState([]);
   const [loading, setLoading] = useState(true);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
 
@@ -42,9 +43,21 @@ const LobbyPage = () => {
 
   const fetchGames = async () => {
     try {
-      const response = await fetch(`${API_URL}/api/games`);
-      const data = await response.json();
-      setGames(data);
+      const [gamesRes, myGamesRes] = await Promise.all([
+        fetch(`${API_URL}/api/games`),
+        fetch(`${API_URL}/api/games/my-games`, {
+          headers: { Authorization: `Bearer ${token}` }
+        })
+      ]);
+      
+      if (gamesRes.ok) {
+        const gamesData = await gamesRes.json();
+        setGames(gamesData);
+      }
+      if (myGamesRes.ok) {
+        const myGamesData = await myGamesRes.json();
+        setMyGames(myGamesData);
+      }
     } catch (error) {
       console.error("Failed to fetch games:", error);
     } finally {

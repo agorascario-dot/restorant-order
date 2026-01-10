@@ -36,6 +36,7 @@ const GamePage = () => {
   const [bonusResult, setBonusResult] = useState(null);
   const [pendingBonusTroop, setPendingBonusTroop] = useState(false);
   const [turnStarted, setTurnStarted] = useState(false);
+  const [showMoveTroops, setShowMoveTroops] = useState(false);
   const wsRef = useRef(null);
 
   // Fetch game state

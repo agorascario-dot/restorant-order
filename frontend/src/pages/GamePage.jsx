@@ -299,7 +299,10 @@ const GamePage = () => {
   // Get current player info
   const currentPlayer = gameState?.players?.[gameState.current_turn];
   const myPlayer = gameState?.players?.find(p => p.id === user?.id);
-  const amDefender = battleModal?.defender_id === user?.id;
+  
+  // Check for battle from state OR from websocket
+  const activeBattle = battleModal || gameState?.current_battle;
+  const amDefender = activeBattle?.defender_id === user?.id;
 
   return (
     <div className="min-h-screen bg-[#0F0F10] flex flex-col">

@@ -16,6 +16,7 @@ import {
 import GameMap from "@/components/GameMap";
 import BattleModal from "@/components/BattleModal";
 import BonusQuestionModal from "@/components/BonusQuestionModal";
+import MoveTroopsModal from "@/components/MoveTroopsModal";
 
 const API_URL = process.env.REACT_APP_BACKEND_URL;
 const WS_URL = process.env.REACT_APP_BACKEND_URL?.replace('https://', 'wss://').replace('http://', 'ws://');

@@ -154,20 +154,26 @@ const BattleModal = ({
               )}
 
               {result && (
-                <div className={`p-4 rounded-sm ${result.correct ? 'bg-green-900/30' : 'bg-red-900/30'}`}>
+                <div className={`p-6 rounded-sm ${result.correct ? 'bg-green-900/50 border-2 border-green-500' : 'bg-red-900/50 border-2 border-red-500'}`}>
                   {result.correct ? (
-                    <div className="flex items-center justify-center gap-2">
-                      <Shield className="w-6 h-6 text-green-500" />
-                      <span className="font-cinzel text-green-500 text-lg">
+                    <div className="text-center">
+                      <Shield className="w-16 h-16 text-green-500 mx-auto mb-3" />
+                      <h3 className="font-cinzel text-green-400 text-2xl mb-2">
                         DIFESA RIUSCITA!
-                      </span>
+                      </h3>
+                      <p className="text-green-300">
+                        Hai risposto correttamente! Il territorio è salvo.
+                      </p>
                     </div>
                   ) : (
-                    <div className="flex items-center justify-center gap-2">
-                      <Swords className="w-6 h-6 text-red-500" />
-                      <span className="font-cinzel text-red-500 text-lg">
+                    <div className="text-center">
+                      <Swords className="w-16 h-16 text-red-500 mx-auto mb-3" />
+                      <h3 className="font-cinzel text-red-400 text-2xl mb-2">
                         TERRITORIO CONQUISTATO!
-                      </span>
+                      </h3>
+                      <p className="text-red-300">
+                        Risposta sbagliata! Il nemico ha conquistato il territorio.
+                      </p>
                     </div>
                   )}
                 </div>

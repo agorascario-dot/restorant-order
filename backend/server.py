@@ -1021,7 +1021,10 @@ async def end_turn(game_id: str, user: dict = Depends(get_current_user)):
         {"$set": {
             "current_turn": state["current_turn"],
             "players": state["players"],
-            "territories": state["territories"]
+            "territories": state["territories"],
+            "bonus_answered": False,
+            "bonus_question": None,
+            "pending_bonus_troop": False
         }}
     )
     

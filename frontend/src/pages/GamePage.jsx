@@ -418,8 +418,8 @@ const GamePage = () => {
 
       {/* Battle Modal */}
       <BattleModal
-        isOpen={!!battleModal}
-        battle={battleModal}
+        isOpen={!!activeBattle}
+        battle={activeBattle}
         result={battleResult}
         isDefender={amDefender}
         onAnswer={handleAnswer}

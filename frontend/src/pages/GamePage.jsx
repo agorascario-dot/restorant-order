@@ -600,9 +600,27 @@ const GamePage = () => {
                   ? "Seleziona un territorio nemico da attaccare" 
                   : "Seleziona un tuo territorio per attaccare"}
               </p>
+              
+              {/* Move Troops Button */}
+              {!gameState?.troops_moved && (
+                <Button
+                  onClick={() => setShowMoveTroops(true)}
+                  className="btn-gold w-full"
+                  data-testid="move-troops-btn"
+                >
+                  <Users className="w-4 h-4 mr-2" />
+                  Sposta Truppe
+                </Button>
+              )}
+              {gameState?.troops_moved && (
+                <p className="text-xs text-[#666] text-center">
+                  ✓ Truppe già spostate questo turno
+                </p>
+              )}
+              
               <Button
                 onClick={handleEndTurn}
-                className="btn-gold w-full"
+                className="btn-imperial w-full"
                 data-testid="end-turn-btn"
               >
                 Termina Turno

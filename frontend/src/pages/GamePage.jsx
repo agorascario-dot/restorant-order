@@ -41,6 +41,17 @@ const GamePage = () => {
       const data = await response.json();
       setGameState(data);
       
+      // Check for active battle
+      if (data.current_battle && !battleModal) {
+        setBattleModal(data.current_battle);
+      } else if (!data.current_battle && battleModal) {
+        // Battle ended, clear modal after showing result
+        setTimeout(() => {
+          setBattleModal(null);
+          setBattleResult(null);
+        }, 100);
+      }
+      
       if (data.players) {
         const currentPlayer = data.players[data.current_turn];
         setIsMyTurn(currentPlayer?.id === user?.id);
@@ -50,7 +61,18 @@ const GamePage = () => {
     } finally {
       setLoading(false);
     }
-  }, [gameId, token, user?.id]);
+  }, [gameId, token, user?.id, battleModal]);
+
+  // Auto-refresh game state every 2 seconds
+  useEffect(() => {
+    if (gameState?.status !== "playing") return;
+    
+    const interval = setInterval(() => {
+      fetchGameState();
+    }, 2000);
+    
+    return () => clearInterval(interval);
+  }, [fetchGameState, gameState?.status]);
 
   // WebSocket connection
   useEffect(() => {

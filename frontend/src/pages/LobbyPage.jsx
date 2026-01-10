@@ -272,52 +272,82 @@ const LobbyPage = () => {
           </div>
         ) : (
           <div className="grid gap-4">
-            {games.map((game) => (
-              <div
-                key={game.id}
-                className="lobby-card p-6 flex items-center justify-between"
-                data-testid={`game-card-${game.id}`}
-              >
-                <div className="flex items-center gap-6">
-                  <div className="w-12 h-12 rounded-sm bg-[#8B0000]/30 border border-[#8B0000] flex items-center justify-center">
-                    <Swords className="w-6 h-6 text-[#D4AF37]" />
-                  </div>
-                  
-                  <div>
-                    <h3 className="font-cinzel text-lg text-[#F2F2F2]">{game.name}</h3>
-                    <div className="flex items-center gap-4 mt-1 text-sm text-[#A0A0A0]">
-                      <span className="flex items-center gap-1">
-                        <Users className="w-4 h-4" />
-                        {game.current_players}/{game.max_players}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        {game.question_mode === "generale" ? (
-                          <>
-                            <Scroll className="w-4 h-4" />
-                            Generale
-                          </>
-                        ) : (
-                          <>
-                            <GraduationCap className="w-4 h-4" />
-                            Elementari
-                          </>
-                        )}
-                      </span>
-                      <span>Host: {game.host_username}</span>
+            {games.map((game) => {
+              const isInGame = game.host_id === user?.id || false; // Check if user is host
+              const isFull = game.current_players >= game.max_players;
+              
+              return (
+                <div
+                  key={game.id}
+                  className="lobby-card p-6 flex items-center justify-between cursor-pointer"
+                  data-testid={`game-card-${game.id}`}
+                  onClick={() => {
+                    // If already in game or is host, go directly to game
+                    if (isInGame) {
+                      navigate(`/game/${game.id}`);
+                    }
+                  }}
+                >
+                  <div className="flex items-center gap-6">
+                    <div className="w-12 h-12 rounded-sm bg-[#8B0000]/30 border border-[#8B0000] flex items-center justify-center">
+                      <Swords className="w-6 h-6 text-[#D4AF37]" />
+                    </div>
+                    
+                    <div>
+                      <h3 className="font-cinzel text-lg text-[#F2F2F2]">
+                        {game.name}
+                        {isInGame && <span className="text-xs text-[#D4AF37] ml-2">(tua partita)</span>}
+                      </h3>
+                      <div className="flex items-center gap-4 mt-1 text-sm text-[#A0A0A0]">
+                        <span className="flex items-center gap-1">
+                          <Users className="w-4 h-4" />
+                          {game.current_players}/{game.max_players}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          {game.question_mode === "generale" ? (
+                            <>
+                              <Scroll className="w-4 h-4" />
+                              Generale
+                            </>
+                          ) : (
+                            <>
+                              <GraduationCap className="w-4 h-4" />
+                              Elementari
+                            </>
+                          )}
+                        </span>
+                        <span>Host: {game.host_username}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <Button
-                  onClick={() => handleJoinGame(game.id)}
-                  className="btn-gold"
-                  disabled={game.current_players >= game.max_players}
-                  data-testid={`join-game-${game.id}`}
-                >
-                  {game.current_players >= game.max_players ? "Piena" : "Unisciti"}
-                </Button>
-              </div>
-            ))}
+                  {isInGame ? (
+                    <Button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        navigate(`/game/${game.id}`);
+                      }}
+                      className="btn-imperial"
+                      data-testid={`enter-game-${game.id}`}
+                    >
+                      Entra
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleJoinGame(game.id);
+                      }}
+                      className="btn-gold"
+                      disabled={isFull}
+                      data-testid={`join-game-${game.id}`}
+                    >
+                      {isFull ? "Piena" : "Unisciti"}
+                    </Button>
+                  )}
+                </div>
+              );
+            })}
           </div>
         )}
       </main>

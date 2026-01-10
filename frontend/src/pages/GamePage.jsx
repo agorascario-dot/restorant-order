@@ -264,8 +264,21 @@ const GamePage = () => {
         const data = await response.json();
         toast.error(data.detail || "Errore nell'invio della risposta");
       } else {
-        // Refresh game state after answer
-        fetchGameState();
+        const data = await response.json();
+        // Show result
+        setBattleResult(data.result);
+        
+        // Update game state
+        if (data.state) {
+          setGameState(data.state);
+        }
+        
+        // Close modal after 4 seconds
+        setTimeout(() => {
+          setBattleModal(null);
+          setBattleResult(null);
+          fetchGameState();
+        }, 4000);
       }
     } catch (error) {
       toast.error("Errore di connessione");

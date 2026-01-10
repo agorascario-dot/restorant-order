@@ -249,8 +249,6 @@ const GamePage = () => {
       toast.error("Errore di connessione");
     }
   };
-    }
-  };
 
   // End turn
   const handleEndTurn = async () => {

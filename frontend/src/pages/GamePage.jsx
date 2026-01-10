@@ -4,7 +4,7 @@ import { useAuth } from "@/App";
 import { toast } from "sonner";
 import { 
   Crown, Swords, Shield, Users, LogOut, 
-  Trophy, Clock, ArrowRight, CheckCircle, XCircle 
+  Trophy, Clock, ArrowRight, CheckCircle, XCircle, Gift
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { 
@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dialog";
 import GameMap from "@/components/GameMap";
 import BattleModal from "@/components/BattleModal";
+import BonusQuestionModal from "@/components/BonusQuestionModal";
 
 const API_URL = process.env.REACT_APP_BACKEND_URL;
 const WS_URL = process.env.REACT_APP_BACKEND_URL?.replace('https://', 'wss://').replace('http://', 'ws://');

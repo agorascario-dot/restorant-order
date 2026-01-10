@@ -232,6 +232,22 @@ const GamePage = () => {
       if (!response.ok) {
         const data = await response.json();
         toast.error(data.detail || "Attacco fallito");
+      } else {
+        const data = await response.json();
+        // Show battle modal with question
+        if (data.question) {
+          const battle = {
+            attacker_id: user?.id,
+            defender_id: gameState?.territories?.find(t => t.id === defenderId)?.owner_id,
+            attacker_territory: attackerId,
+            defender_territory: defenderId,
+            question: data.question
+          };
+          setBattleModal(battle);
+          toast.success("Attacco iniziato! In attesa della risposta del difensore...");
+        }
+        // Refresh state
+        fetchGameState();
       }
     } catch (error) {
       toast.error("Errore di connessione");

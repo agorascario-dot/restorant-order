@@ -31,6 +31,10 @@ const GamePage = () => {
   const [battleModal, setBattleModal] = useState(null);
   const [battleResult, setBattleResult] = useState(null);
   const [isMyTurn, setIsMyTurn] = useState(false);
+  const [bonusQuestion, setBonusQuestion] = useState(null);
+  const [bonusResult, setBonusResult] = useState(null);
+  const [pendingBonusTroop, setPendingBonusTroop] = useState(false);
+  const [turnStarted, setTurnStarted] = useState(false);
   const wsRef = useRef(null);
 
   // Fetch game state

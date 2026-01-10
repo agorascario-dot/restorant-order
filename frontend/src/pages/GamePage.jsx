@@ -218,6 +218,12 @@ const GamePage = () => {
 
   // Handle answer
   const handleAnswer = async (answer) => {
+    const currentBattle = battleModal || gameState?.current_battle;
+    if (!currentBattle?.question?.id) {
+      toast.error("Errore: domanda non trovata");
+      return;
+    }
+    
     try {
       const response = await fetch(`${API_URL}/api/games/${gameId}/answer`, {
         method: "POST",
@@ -227,7 +233,7 @@ const GamePage = () => {
         },
         body: JSON.stringify({
           game_id: gameId,
-          question_id: battleModal.question.id,
+          question_id: currentBattle.question.id,
           answer
         })
       });
@@ -235,9 +241,14 @@ const GamePage = () => {
       if (!response.ok) {
         const data = await response.json();
         toast.error(data.detail || "Errore nell'invio della risposta");
+      } else {
+        // Refresh game state after answer
+        fetchGameState();
       }
     } catch (error) {
       toast.error("Errore di connessione");
+    }
+  };
     }
   };
 

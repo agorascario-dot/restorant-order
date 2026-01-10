@@ -990,6 +990,68 @@ async def place_bonus_troop(game_id: str, data: PlaceTroopRequest, user: dict = 
     
     return {"message": "Troop placed", "territory": territory["name"], "new_troops": territory["troops"]}
 
+# ==================== MOVE TROOPS ====================
+
+class MoveTroopsRequest(BaseModel):
+    from_territory: str
+    to_territory: str
+    troops: int
+
+@api_router.post("/games/{game_id}/move-troops")
+async def move_troops(game_id: str, data: MoveTroopsRequest, user: dict = Depends(get_current_user)):
+    """Move troops between adjacent owned territories (once per turn)"""
+    state = await db.game_states.find_one({"id": game_id}, {"_id": 0})
+    if not state:
+        raise HTTPException(status_code=404, detail="Game not found")
+    
+    current_player = state["players"][state["current_turn"]]
+    if current_player["id"] != user["id"]:
+        raise HTTPException(status_code=403, detail="Not your turn")
+    
+    # Check if already moved this turn
+    if state.get("troops_moved"):
+        raise HTTPException(status_code=400, detail="You can only move troops once per turn")
+    
+    # Find territories
+    from_territory = next((t for t in state["territories"] if t["id"] == data.from_territory), None)
+    to_territory = next((t for t in state["territories"] if t["id"] == data.to_territory), None)
+    
+    if not from_territory or not to_territory:
+        raise HTTPException(status_code=400, detail="Territory not found")
+    
+    # Validate ownership
+    if from_territory["owner_id"] != user["id"] or to_territory["owner_id"] != user["id"]:
+        raise HTTPException(status_code=400, detail="You must own both territories")
+    
+    # Validate adjacency
+    if data.to_territory not in from_territory.get("adjacent", []):
+        raise HTTPException(status_code=400, detail="Territories are not adjacent")
+    
+    # Validate troop count (must leave at least 1)
+    if data.troops < 1:
+        raise HTTPException(status_code=400, detail="Must move at least 1 troop")
+    
+    if data.troops >= from_territory["troops"]:
+        raise HTTPException(status_code=400, detail="Must leave at least 1 troop on the territory")
+    
+    # Move troops
+    from_territory["troops"] -= data.troops
+    to_territory["troops"] += data.troops
+    
+    await db.game_states.update_one(
+        {"id": game_id},
+        {"$set": {
+            "territories": state["territories"],
+            "troops_moved": True
+        }}
+    )
+    
+    return {
+        "message": "Troops moved",
+        "from": {"name": from_territory["name"], "troops": from_territory["troops"]},
+        "to": {"name": to_territory["name"], "troops": to_territory["troops"]}
+    }
+
 @api_router.post("/games/{game_id}/end-turn")
 async def end_turn(game_id: str, user: dict = Depends(get_current_user)):
     state = await db.game_states.find_one({"id": game_id}, {"_id": 0})

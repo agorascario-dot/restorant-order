@@ -651,6 +651,14 @@ const GamePage = () => {
         onPlaceTroop={handlePlaceBonusTroop}
         pendingTroop={pendingBonusTroop}
       />
+
+      {/* Move Troops Modal */}
+      <MoveTroopsModal
+        isOpen={showMoveTroops}
+        onClose={() => setShowMoveTroops(false)}
+        territories={gameState?.territories?.filter(t => t.owner_id === user?.id) || []}
+        onMoveTroops={handleMoveTroops}
+      />
     </div>
   );
 };

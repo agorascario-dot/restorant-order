@@ -64,7 +64,7 @@ const LandingPage = () => {
       <main className="relative z-10 flex flex-col items-center justify-center min-h-[80vh] px-6 text-center">
         <div className="animate-slide-up">
           <h1 className="font-cinzel text-5xl sm:text-6xl lg:text-7xl font-bold mb-4">
-            <span className="text-gold-gradient">IMPERIUM</span>
+            <span className="text-gold-gradient">STATUS</span>
             <br />
             <span className="text-[#F2F2F2]">TRIVIA</span>
           </h1>

@@ -147,27 +147,45 @@ const GamePage = () => {
 
   // Handle territory click
   const handleTerritoryClick = (territory) => {
-    if (!isMyTurn || gameState?.status !== "playing") return;
+    if (gameState?.status !== "playing") {
+      toast.warning("La partita non è ancora iniziata");
+      return;
+    }
+    
+    if (!isMyTurn) {
+      toast.warning("Non è il tuo turno! Aspetta che l'altro giocatore finisca.");
+      return;
+    }
 
     if (!selectedTerritory) {
       // Select attacking territory (must be owned by player)
       if (territory.owner_id === user?.id && territory.troops >= 2) {
         setSelectedTerritory(territory);
-        toast.info(`${territory.name} selezionato. Scegli un territorio da attaccare.`);
+        toast.info(`${territory.name} selezionato. Scegli un territorio nemico adiacente da attaccare.`);
       } else if (territory.owner_id === user?.id) {
         toast.warning("Serve almeno 2 truppe per attaccare");
+      } else {
+        toast.warning("Seleziona prima un tuo territorio per attaccare");
       }
     } else {
       // Select defending territory
       if (territory.owner_id !== user?.id) {
+        // Check adjacency
+        const isAdjacent = selectedTerritory.adjacent?.includes(territory.id);
+        if (!isAdjacent) {
+          toast.error(`${territory.name} non è adiacente a ${selectedTerritory.name}!`);
+          return;
+        }
         handleAttack(selectedTerritory.id, territory.id);
         setSelectedTerritory(null);
       } else {
         // Deselect or select new attacking territory
         if (territory.id === selectedTerritory.id) {
           setSelectedTerritory(null);
+          toast.info("Selezione annullata");
         } else if (territory.troops >= 2) {
           setSelectedTerritory(territory);
+          toast.info(`${territory.name} selezionato. Scegli un territorio nemico adiacente.`);
         }
       }
     }

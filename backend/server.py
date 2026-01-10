@@ -675,7 +675,15 @@ async def get_game_state(game_id: str, user: dict = Depends(get_current_user)):
         # Check if game exists but not started
         game = await db.games.find_one({"id": game_id}, {"_id": 0})
         if game:
-            return {"status": game["status"], "players": game["players"], "id": game_id}
+            return {
+                "status": game["status"], 
+                "players": game["players"], 
+                "id": game_id,
+                "host_id": game["host_id"],
+                "name": game["name"],
+                "max_players": game["max_players"],
+                "question_mode": game["question_mode"]
+            }
         raise HTTPException(status_code=404, detail="Game not found")
     return state
 

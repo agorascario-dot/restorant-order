@@ -268,7 +268,60 @@ const LobbyPage = () => {
           </div>
         </div>
 
+        {/* My Games Section */}
+        {myGames.length > 0 && (
+          <div className="mb-8">
+            <h2 className="font-cinzel text-xl text-[#D4AF37] mb-4">Le Tue Partite</h2>
+            <div className="grid gap-4">
+              {myGames.map((game) => (
+                <div
+                  key={game.id}
+                  className="lobby-card p-6 flex items-center justify-between border-[#D4AF37]/50 cursor-pointer hover:border-[#D4AF37]"
+                  data-testid={`my-game-card-${game.id}`}
+                  onClick={() => navigate(`/game/${game.id}`)}
+                >
+                  <div className="flex items-center gap-6">
+                    <div className="w-12 h-12 rounded-sm bg-[#D4AF37]/20 border border-[#D4AF37] flex items-center justify-center">
+                      <Swords className="w-6 h-6 text-[#D4AF37]" />
+                    </div>
+                    
+                    <div>
+                      <h3 className="font-cinzel text-lg text-[#F2F2F2]">
+                        {game.name}
+                        {game.host_id === user?.id && <span className="text-xs text-[#D4AF37] ml-2">(host)</span>}
+                      </h3>
+                      <div className="flex items-center gap-4 mt-1 text-sm text-[#A0A0A0]">
+                        <span className="flex items-center gap-1">
+                          <Users className="w-4 h-4" />
+                          {game.current_players}/{game.max_players}
+                        </span>
+                        <span className={`px-2 py-0.5 rounded text-xs ${
+                          game.status === "playing" ? "bg-green-900/50 text-green-400" : "bg-yellow-900/50 text-yellow-400"
+                        }`}>
+                          {game.status === "playing" ? "In corso" : "In attesa"}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <Button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(`/game/${game.id}`);
+                    }}
+                    className="btn-imperial"
+                    data-testid={`enter-my-game-${game.id}`}
+                  >
+                    Entra
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Games List */}
+        <h2 className="font-cinzel text-xl text-[#A0A0A0] mb-4">Partite Disponibili</h2>
         {loading ? (
           <div className="flex justify-center py-20">
             <div className="spinner"></div>

@@ -169,30 +169,179 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
 
 PLAYER_COLORS = ["#C41E3A", "#1E90FF", "#228B22", "#FFD700", "#9932CC", "#FF8C00", "#00CED1", "#FF1493"]
 
-# Definizione adiacenze tra territori (grafo di connessioni)
-# Per partite con pochi giocatori, i territori base sono tutti connessi tra loro
-TERRITORY_ADJACENCIES = {
-    "roma": ["gallia", "carthago", "sardinia", "sicilia", "pannonia", "hispania", "alexandria", "byzantium"],
-    "carthago": ["roma", "hispania", "numidia", "sardinia", "sicilia", "gallia", "alexandria"],
-    "alexandria": ["aegyptus", "creta", "cyprus", "syria", "arabia", "roma", "carthago", "byzantium"],
-    "byzantium": ["thracia", "syria", "cyprus", "dacia", "roma", "alexandria", "gallia", "germania"],
-    "hispania": ["lusitania", "gallia", "carthago", "roma"],
-    "gallia": ["britannia", "hispania", "roma", "germania", "pannonia", "carthago", "byzantium"],
-    "britannia": ["gallia", "germania"],
-    "germania": ["britannia", "gallia", "pannonia", "dacia", "byzantium"],
-    "aegyptus": ["alexandria", "numidia", "arabia"],
-    "syria": ["byzantium", "cyprus", "alexandria", "arabia"],
-    "dacia": ["germania", "pannonia", "thracia", "byzantium"],
-    "arabia": ["aegyptus", "syria", "alexandria"],
-    "numidia": ["carthago", "aegyptus", "sicilia"],
-    "thracia": ["dacia", "byzantium", "creta"],
-    "pannonia": ["roma", "gallia", "germania", "dacia"],
-    "lusitania": ["hispania"],
-    "sardinia": ["roma", "carthago", "sicilia"],
-    "sicilia": ["roma", "carthago", "sardinia", "numidia", "creta"],
-    "creta": ["sicilia", "alexandria", "thracia", "cyprus"],
-    "cyprus": ["creta", "byzantium", "syria", "alexandria"],
+# 8 Stati Fantasy con 10 regioni ciascuno (80 territori totali)
+FANTASY_STATES = {
+    "nordheim": {
+        "name": "Regno di Nordheim",
+        "color": "#4A90D9",
+        "regions": [
+            {"id": "nordheim_capital", "name": "Fortezza di Ghiaccio", "x": 25, "y": 8},
+            {"id": "nordheim_frost", "name": "Valle del Gelo", "x": 20, "y": 12},
+            {"id": "nordheim_wolf", "name": "Bosco dei Lupi", "x": 30, "y": 10},
+            {"id": "nordheim_mountain", "name": "Picchi Innevati", "x": 15, "y": 15},
+            {"id": "nordheim_lake", "name": "Lago Ghiacciato", "x": 25, "y": 18},
+            {"id": "nordheim_village", "name": "Villaggio dei Cacciatori", "x": 35, "y": 14},
+            {"id": "nordheim_mine", "name": "Miniere di Ferro", "x": 18, "y": 20},
+            {"id": "nordheim_port", "name": "Porto del Nord", "x": 28, "y": 22},
+            {"id": "nordheim_tower", "name": "Torre di Vedetta", "x": 33, "y": 18},
+            {"id": "nordheim_pass", "name": "Passo del Vento", "x": 38, "y": 20},
+        ]
+    },
+    "valdoria": {
+        "name": "Impero di Valdoria",
+        "color": "#D4AF37",
+        "regions": [
+            {"id": "valdoria_capital", "name": "Città d'Oro", "x": 50, "y": 10},
+            {"id": "valdoria_palace", "name": "Palazzo Imperiale", "x": 55, "y": 8},
+            {"id": "valdoria_gardens", "name": "Giardini Reali", "x": 45, "y": 12},
+            {"id": "valdoria_market", "name": "Grande Mercato", "x": 52, "y": 15},
+            {"id": "valdoria_temple", "name": "Tempio del Sole", "x": 58, "y": 12},
+            {"id": "valdoria_academy", "name": "Accademia Arcana", "x": 48, "y": 18},
+            {"id": "valdoria_arena", "name": "Arena dei Campioni", "x": 55, "y": 20},
+            {"id": "valdoria_harbor", "name": "Porto Dorato", "x": 60, "y": 16},
+            {"id": "valdoria_fields", "name": "Campi Dorati", "x": 42, "y": 20},
+            {"id": "valdoria_bridge", "name": "Ponte dei Re", "x": 50, "y": 22},
+        ]
+    },
+    "silvana": {
+        "name": "Foresta di Silvana",
+        "color": "#228B22",
+        "regions": [
+            {"id": "silvana_heart", "name": "Cuore della Foresta", "x": 15, "y": 35},
+            {"id": "silvana_elven", "name": "Città Elfica", "x": 10, "y": 30},
+            {"id": "silvana_grove", "name": "Boschetto Sacro", "x": 20, "y": 32},
+            {"id": "silvana_river", "name": "Fiume Argenteo", "x": 12, "y": 38},
+            {"id": "silvana_clearing", "name": "Radura Incantata", "x": 18, "y": 42},
+            {"id": "silvana_treehouse", "name": "Case sugli Alberi", "x": 25, "y": 35},
+            {"id": "silvana_spring", "name": "Sorgente Magica", "x": 8, "y": 42},
+            {"id": "silvana_border", "name": "Confine Boscoso", "x": 22, "y": 45},
+            {"id": "silvana_ancient", "name": "Albero Antico", "x": 15, "y": 48},
+            {"id": "silvana_path", "name": "Sentiero Nascosto", "x": 28, "y": 40},
+        ]
+    },
+    "drakmoor": {
+        "name": "Terre di Drakmoor",
+        "color": "#8B0000",
+        "regions": [
+            {"id": "drakmoor_fortress", "name": "Fortezza Nera", "x": 75, "y": 12},
+            {"id": "drakmoor_volcano", "name": "Monte Fuoco", "x": 80, "y": 8},
+            {"id": "drakmoor_wasteland", "name": "Terre Desolate", "x": 70, "y": 15},
+            {"id": "drakmoor_cave", "name": "Caverne del Drago", "x": 85, "y": 14},
+            {"id": "drakmoor_lava", "name": "Fiume di Lava", "x": 78, "y": 18},
+            {"id": "drakmoor_pit", "name": "Fossa dell'Ombra", "x": 72, "y": 20},
+            {"id": "drakmoor_tower", "name": "Torre del Mago Nero", "x": 82, "y": 22},
+            {"id": "drakmoor_mines", "name": "Miniere di Ossidiana", "x": 68, "y": 25},
+            {"id": "drakmoor_bridge", "name": "Ponte di Pietra", "x": 75, "y": 25},
+            {"id": "drakmoor_gate", "name": "Cancello Infernale", "x": 88, "y": 20},
+        ]
+    },
+    "meridia": {
+        "name": "Repubblica di Meridia",
+        "color": "#FF8C00",
+        "regions": [
+            {"id": "meridia_capital", "name": "Città del Sole", "x": 35, "y": 55},
+            {"id": "meridia_coast", "name": "Costa Dorata", "x": 30, "y": 52},
+            {"id": "meridia_vineyard", "name": "Vigneti", "x": 40, "y": 52},
+            {"id": "meridia_port", "name": "Porto Commerciale", "x": 28, "y": 58},
+            {"id": "meridia_hills", "name": "Colline Soleggiate", "x": 38, "y": 60},
+            {"id": "meridia_lighthouse", "name": "Faro Antico", "x": 25, "y": 62},
+            {"id": "meridia_forum", "name": "Grande Forum", "x": 42, "y": 58},
+            {"id": "meridia_villa", "name": "Villa dei Senatori", "x": 32, "y": 65},
+            {"id": "meridia_road", "name": "Via Imperiale", "x": 45, "y": 62},
+            {"id": "meridia_temple", "name": "Tempio di Marte", "x": 35, "y": 68},
+        ]
+    },
+    "azuris": {
+        "name": "Isole di Azuris",
+        "color": "#00CED1",
+        "regions": [
+            {"id": "azuris_main", "name": "Isola Grande", "x": 60, "y": 55},
+            {"id": "azuris_pearl", "name": "Isola delle Perle", "x": 55, "y": 52},
+            {"id": "azuris_coral", "name": "Baia dei Coralli", "x": 65, "y": 52},
+            {"id": "azuris_lighthouse", "name": "Faro di Cristallo", "x": 58, "y": 58},
+            {"id": "azuris_harbor", "name": "Porto Azzurro", "x": 68, "y": 58},
+            {"id": "azuris_fishing", "name": "Villaggio Pescatori", "x": 52, "y": 60},
+            {"id": "azuris_turtle", "name": "Isola Tartaruga", "x": 62, "y": 62},
+            {"id": "azuris_secret", "name": "Cala Segreta", "x": 70, "y": 62},
+            {"id": "azuris_shipyard", "name": "Cantiere Navale", "x": 55, "y": 65},
+            {"id": "azuris_palace", "name": "Palazzo sul Mare", "x": 65, "y": 68},
+        ]
+    },
+    "umbria": {
+        "name": "Regno d'Umbria",
+        "color": "#9932CC",
+        "regions": [
+            {"id": "umbria_castle", "name": "Castello delle Ombre", "x": 80, "y": 45},
+            {"id": "umbria_mist", "name": "Valle della Nebbia", "x": 75, "y": 42},
+            {"id": "umbria_crypt", "name": "Cripte Antiche", "x": 85, "y": 42},
+            {"id": "umbria_swamp", "name": "Palude Oscura", "x": 78, "y": 48},
+            {"id": "umbria_ruins", "name": "Rovine Maledette", "x": 88, "y": 48},
+            {"id": "umbria_tower", "name": "Torre dei Fantasmi", "x": 72, "y": 52},
+            {"id": "umbria_graveyard", "name": "Cimitero Antico", "x": 82, "y": 52},
+            {"id": "umbria_forest", "name": "Foresta Stregata", "x": 90, "y": 55},
+            {"id": "umbria_lake", "name": "Lago Nero", "x": 76, "y": 58},
+            {"id": "umbria_gate", "name": "Porta dell'Ombra", "x": 85, "y": 58},
+        ]
+    },
+    "terranova": {
+        "name": "Terre di Terranova",
+        "color": "#CD853F",
+        "regions": [
+            {"id": "terranova_plains", "name": "Grandi Pianure", "x": 50, "y": 75},
+            {"id": "terranova_canyon", "name": "Canyon Rosso", "x": 45, "y": 72},
+            {"id": "terranova_mesa", "name": "Altopiano", "x": 55, "y": 72},
+            {"id": "terranova_oasis", "name": "Oasi Verde", "x": 48, "y": 78},
+            {"id": "terranova_desert", "name": "Deserto Dorato", "x": 58, "y": 78},
+            {"id": "terranova_nomad", "name": "Campo Nomadi", "x": 42, "y": 82},
+            {"id": "terranova_ruins", "name": "Rovine Perdute", "x": 52, "y": 82},
+            {"id": "terranova_well", "name": "Pozzo Sacro", "x": 62, "y": 82},
+            {"id": "terranova_dunes", "name": "Dune Eterne", "x": 48, "y": 88},
+            {"id": "terranova_temple", "name": "Tempio Sepolto", "x": 55, "y": 90},
+        ]
+    }
 }
+
+# Adiacenze tra regioni (interne allo stato + tra stati confinanti)
+TERRITORY_ADJACENCIES = {}
+
+# Genera adiacenze interne per ogni stato (ogni regione è connessa alle vicine)
+for state_id, state_data in FANTASY_STATES.items():
+    regions = state_data["regions"]
+    for i, region in enumerate(regions):
+        adj = []
+        # Connetti alle regioni vicine nello stesso stato
+        for j, other in enumerate(regions):
+            if i != j:
+                # Calcola distanza
+                dx = abs(region["x"] - other["x"])
+                dy = abs(region["y"] - other["y"])
+                if dx <= 12 and dy <= 12:  # Regioni vicine
+                    adj.append(other["id"])
+        TERRITORY_ADJACENCIES[region["id"]] = adj
+
+# Aggiungi connessioni tra stati confinanti
+STATE_BORDERS = [
+    ("nordheim", "valdoria", ["nordheim_pass", "nordheim_tower"], ["valdoria_gardens", "valdoria_fields"]),
+    ("nordheim", "silvana", ["nordheim_mine", "nordheim_mountain"], ["silvana_elven", "silvana_grove"]),
+    ("valdoria", "drakmoor", ["valdoria_harbor", "valdoria_temple"], ["drakmoor_wasteland", "drakmoor_fortress"]),
+    ("silvana", "meridia", ["silvana_border", "silvana_ancient"], ["meridia_capital", "meridia_vineyard"]),
+    ("valdoria", "meridia", ["valdoria_bridge", "valdoria_fields"], ["meridia_hills", "meridia_road"]),
+    ("meridia", "azuris", ["meridia_port", "meridia_lighthouse"], ["azuris_main", "azuris_fishing"]),
+    ("azuris", "umbria", ["azuris_secret", "azuris_palace"], ["umbria_tower", "umbria_lake"]),
+    ("drakmoor", "umbria", ["drakmoor_bridge", "drakmoor_mines"], ["umbria_mist", "umbria_castle"]),
+    ("meridia", "terranova", ["meridia_temple", "meridia_villa"], ["terranova_plains", "terranova_canyon"]),
+    ("azuris", "terranova", ["azuris_shipyard", "azuris_palace"], ["terranova_oasis", "terranova_desert"]),
+    ("umbria", "terranova", ["umbria_gate", "umbria_lake"], ["terranova_well", "terranova_ruins"]),
+]
+
+for border in STATE_BORDERS:
+    state1, state2, regions1, regions2 = border
+    for r1 in regions1:
+        for r2 in regions2:
+            if r1 in TERRITORY_ADJACENCIES and r2 not in TERRITORY_ADJACENCIES[r1]:
+                TERRITORY_ADJACENCIES[r1].append(r2)
+            if r2 in TERRITORY_ADJACENCIES and r1 not in TERRITORY_ADJACENCIES[r2]:
+                TERRITORY_ADJACENCIES[r2].append(r1)
 
 def get_adjacent_territories(territory_id: str, active_territories: List[str]) -> List[str]:
     """Get adjacent territories that are currently in play"""
@@ -200,44 +349,54 @@ def get_adjacent_territories(territory_id: str, active_territories: List[str]) -
     return [t for t in all_adjacent if t in active_territories]
 
 def generate_territories(num_players: int) -> List[Dict]:
-    """Generate fantasy Roman territories based on player count"""
-    base_territories = [
-        {"id": "roma", "name": "Roma Aeterna", "x": 50, "y": 50},
-        {"id": "carthago", "name": "Carthago Nova", "x": 30, "y": 70},
-        {"id": "alexandria", "name": "Alexandria", "x": 70, "y": 80},
-        {"id": "byzantium", "name": "Byzantium", "x": 80, "y": 40},
-        {"id": "hispania", "name": "Hispania", "x": 15, "y": 50},
-        {"id": "gallia", "name": "Gallia", "x": 35, "y": 30},
-        {"id": "britannia", "name": "Britannia", "x": 25, "y": 15},
-        {"id": "germania", "name": "Germania", "x": 55, "y": 20},
-    ]
+    """Generate fantasy territories based on player count"""
+    all_territories = []
     
-    extra_territories = [
-        {"id": "aegyptus", "name": "Aegyptus", "x": 75, "y": 90},
-        {"id": "syria", "name": "Syria", "x": 90, "y": 60},
-        {"id": "dacia", "name": "Dacia", "x": 70, "y": 25},
-        {"id": "arabia", "name": "Arabia Felix", "x": 85, "y": 75},
-        {"id": "numidia", "name": "Numidia", "x": 45, "y": 85},
-        {"id": "thracia", "name": "Thracia", "x": 75, "y": 35},
-        {"id": "pannonia", "name": "Pannonia", "x": 60, "y": 30},
-        {"id": "lusitania", "name": "Lusitania", "x": 10, "y": 60},
-        {"id": "sardinia", "name": "Sardinia", "x": 42, "y": 55},
-        {"id": "sicilia", "name": "Sicilia", "x": 52, "y": 65},
-        {"id": "creta", "name": "Creta", "x": 68, "y": 65},
-        {"id": "cyprus", "name": "Cyprus", "x": 82, "y": 55},
-    ]
+    # Collect all regions from all states
+    for state_id, state_data in FANTASY_STATES.items():
+        for region in state_data["regions"]:
+            all_territories.append({
+                "id": region["id"],
+                "name": region["name"],
+                "state": state_id,
+                "state_name": state_data["name"],
+                "state_color": state_data["color"],
+                "x": region["x"],
+                "y": region["y"]
+            })
     
-    # Scale territories based on players
-    territories_per_player = 3
-    total_territories = num_players * territories_per_player
+    # Scale territories based on players (min 10 per player, max 80)
+    territories_per_player = 10
+    total_territories = min(num_players * territories_per_player, 80)
     
-    all_territories = base_territories + extra_territories
-    selected = all_territories[:min(total_territories, len(all_territories))]
+    # Select territories - try to pick evenly from each state
+    selected = []
+    states_list = list(FANTASY_STATES.keys())
+    regions_per_state = total_territories // 8
+    extra = total_territories % 8
+    
+    for i, state_id in enumerate(states_list):
+        state_regions = [t for t in all_territories if t["state"] == state_id]
+        count = regions_per_state + (1 if i < extra else 0)
+        selected.extend(state_regions[:count])
     
     # Get list of active territory IDs
     active_ids = [t["id"] for t in selected]
     
     return [
+        {
+            "id": t["id"],
+            "name": t["name"],
+            "state": t["state"],
+            "state_name": t["state_name"],
+            "owner_id": None,
+            "troops": 1,
+            "x": t["x"],
+            "y": t["y"],
+            "adjacent": get_adjacent_territories(t["id"], active_ids)
+        }
+        for t in selected
+    ]
         {
             "id": t["id"],
             "name": t["name"],

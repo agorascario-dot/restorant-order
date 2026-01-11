@@ -397,17 +397,6 @@ def generate_territories(num_players: int) -> List[Dict]:
         }
         for t in selected
     ]
-        {
-            "id": t["id"],
-            "name": t["name"],
-            "owner_id": None,
-            "troops": 1,
-            "x": t["x"],
-            "y": t["y"],
-            "adjacent": get_adjacent_territories(t["id"], active_ids)
-        }
-        for t in selected
-    ]
 
 # ==================== QUESTIONS DATABASE ====================
 

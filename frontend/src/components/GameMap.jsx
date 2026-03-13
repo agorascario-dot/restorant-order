@@ -58,15 +58,14 @@ const GameMap = ({ territories, players, selectedTerritory, onTerritoryClick, cu
   }, [territories]);
 
   return (
-    <div className="w-full h-full map-container relative overflow-hidden bg-[#1a1a2e]">
+    <div className="w-full map-container relative overflow-hidden bg-[#1a1a2e]" style={{ height: 'calc(100vh - 60px)' }}>
       {/* Map Background Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f1a] to-[#1a1a2e] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f1a] to-[#1a1a2e] pointer-events-none z-0" />
       
       {/* SVG Map */}
       <svg
         viewBox="0 0 100 100"
-        className="w-full h-full"
-        style={{ minHeight: "600px" }}
+        className="w-full h-full relative z-10"
         preserveAspectRatio="xMidYMid meet"
       >
         {/* Background pattern */}

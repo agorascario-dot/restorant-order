@@ -530,9 +530,9 @@ const GamePage = () => {
       </header>
 
       {/* Main Game Area */}
-      <main className="flex-1 flex">
+      <main className="flex-1 flex overflow-hidden">
         {/* Map */}
-        <div className="flex-1 relative">
+        <div className="flex-1 relative h-full">
           <GameMap
             territories={gameState?.territories || []}
             players={gameState?.players || []}

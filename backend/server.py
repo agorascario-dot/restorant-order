@@ -169,173 +169,41 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
 
 PLAYER_COLORS = ["#C41E3A", "#1E90FF", "#228B22", "#FFD700", "#9932CC", "#FF8C00", "#00CED1", "#FF1493"]
 
-# 8 Stati Fantasy con 10 regioni ciascuno (80 territori totali)
-FANTASY_STATES = {
-    "nordheim": {
-        "name": "Regno di Nordheim",
-        "color": "#4A90D9",
-        "regions": [
-            {"id": "nordheim_capital", "name": "Fortezza di Ghiaccio", "x": 25, "y": 8},
-            {"id": "nordheim_frost", "name": "Valle del Gelo", "x": 20, "y": 12},
-            {"id": "nordheim_wolf", "name": "Bosco dei Lupi", "x": 30, "y": 10},
-            {"id": "nordheim_mountain", "name": "Picchi Innevati", "x": 15, "y": 15},
-            {"id": "nordheim_lake", "name": "Lago Ghiacciato", "x": 25, "y": 18},
-            {"id": "nordheim_village", "name": "Villaggio dei Cacciatori", "x": 35, "y": 14},
-            {"id": "nordheim_mine", "name": "Miniere di Ferro", "x": 18, "y": 20},
-            {"id": "nordheim_port", "name": "Porto del Nord", "x": 28, "y": 22},
-            {"id": "nordheim_tower", "name": "Torre di Vedetta", "x": 33, "y": 18},
-            {"id": "nordheim_pass", "name": "Passo del Vento", "x": 38, "y": 20},
-        ]
-    },
-    "valdoria": {
-        "name": "Impero di Valdoria",
-        "color": "#D4AF37",
-        "regions": [
-            {"id": "valdoria_capital", "name": "Città d'Oro", "x": 50, "y": 10},
-            {"id": "valdoria_palace", "name": "Palazzo Imperiale", "x": 55, "y": 8},
-            {"id": "valdoria_gardens", "name": "Giardini Reali", "x": 45, "y": 12},
-            {"id": "valdoria_market", "name": "Grande Mercato", "x": 52, "y": 15},
-            {"id": "valdoria_temple", "name": "Tempio del Sole", "x": 58, "y": 12},
-            {"id": "valdoria_academy", "name": "Accademia Arcana", "x": 48, "y": 18},
-            {"id": "valdoria_arena", "name": "Arena dei Campioni", "x": 55, "y": 20},
-            {"id": "valdoria_harbor", "name": "Porto Dorato", "x": 60, "y": 16},
-            {"id": "valdoria_fields", "name": "Campi Dorati", "x": 42, "y": 20},
-            {"id": "valdoria_bridge", "name": "Ponte dei Re", "x": 50, "y": 22},
-        ]
-    },
-    "silvana": {
-        "name": "Foresta di Silvana",
-        "color": "#228B22",
-        "regions": [
-            {"id": "silvana_heart", "name": "Cuore della Foresta", "x": 15, "y": 35},
-            {"id": "silvana_elven", "name": "Città Elfica", "x": 10, "y": 30},
-            {"id": "silvana_grove", "name": "Boschetto Sacro", "x": 20, "y": 32},
-            {"id": "silvana_river", "name": "Fiume Argenteo", "x": 12, "y": 38},
-            {"id": "silvana_clearing", "name": "Radura Incantata", "x": 18, "y": 42},
-            {"id": "silvana_treehouse", "name": "Case sugli Alberi", "x": 25, "y": 35},
-            {"id": "silvana_spring", "name": "Sorgente Magica", "x": 8, "y": 42},
-            {"id": "silvana_border", "name": "Confine Boscoso", "x": 22, "y": 45},
-            {"id": "silvana_ancient", "name": "Albero Antico", "x": 15, "y": 48},
-            {"id": "silvana_path", "name": "Sentiero Nascosto", "x": 28, "y": 40},
-        ]
-    },
-    "drakmoor": {
-        "name": "Terre di Drakmoor",
-        "color": "#8B0000",
-        "regions": [
-            {"id": "drakmoor_fortress", "name": "Fortezza Nera", "x": 75, "y": 12},
-            {"id": "drakmoor_volcano", "name": "Monte Fuoco", "x": 80, "y": 8},
-            {"id": "drakmoor_wasteland", "name": "Terre Desolate", "x": 70, "y": 15},
-            {"id": "drakmoor_cave", "name": "Caverne del Drago", "x": 85, "y": 14},
-            {"id": "drakmoor_lava", "name": "Fiume di Lava", "x": 78, "y": 18},
-            {"id": "drakmoor_pit", "name": "Fossa dell'Ombra", "x": 72, "y": 20},
-            {"id": "drakmoor_tower", "name": "Torre del Mago Nero", "x": 82, "y": 22},
-            {"id": "drakmoor_mines", "name": "Miniere di Ossidiana", "x": 68, "y": 25},
-            {"id": "drakmoor_bridge", "name": "Ponte di Pietra", "x": 75, "y": 25},
-            {"id": "drakmoor_gate", "name": "Cancello Infernale", "x": 88, "y": 20},
-        ]
-    },
-    "meridia": {
-        "name": "Repubblica di Meridia",
-        "color": "#FF8C00",
-        "regions": [
-            {"id": "meridia_capital", "name": "Città del Sole", "x": 35, "y": 55},
-            {"id": "meridia_coast", "name": "Costa Dorata", "x": 30, "y": 52},
-            {"id": "meridia_vineyard", "name": "Vigneti", "x": 40, "y": 52},
-            {"id": "meridia_port", "name": "Porto Commerciale", "x": 28, "y": 58},
-            {"id": "meridia_hills", "name": "Colline Soleggiate", "x": 38, "y": 60},
-            {"id": "meridia_lighthouse", "name": "Faro Antico", "x": 25, "y": 62},
-            {"id": "meridia_forum", "name": "Grande Forum", "x": 42, "y": 58},
-            {"id": "meridia_villa", "name": "Villa dei Senatori", "x": 32, "y": 65},
-            {"id": "meridia_road", "name": "Via Imperiale", "x": 45, "y": 62},
-            {"id": "meridia_temple", "name": "Tempio di Marte", "x": 35, "y": 68},
-        ]
-    },
-    "azuris": {
-        "name": "Isole di Azuris",
-        "color": "#00CED1",
-        "regions": [
-            {"id": "azuris_main", "name": "Isola Grande", "x": 60, "y": 55},
-            {"id": "azuris_pearl", "name": "Isola delle Perle", "x": 55, "y": 52},
-            {"id": "azuris_coral", "name": "Baia dei Coralli", "x": 65, "y": 52},
-            {"id": "azuris_lighthouse", "name": "Faro di Cristallo", "x": 58, "y": 58},
-            {"id": "azuris_harbor", "name": "Porto Azzurro", "x": 68, "y": 58},
-            {"id": "azuris_fishing", "name": "Villaggio Pescatori", "x": 52, "y": 60},
-            {"id": "azuris_turtle", "name": "Isola Tartaruga", "x": 62, "y": 62},
-            {"id": "azuris_secret", "name": "Cala Segreta", "x": 70, "y": 62},
-            {"id": "azuris_shipyard", "name": "Cantiere Navale", "x": 55, "y": 65},
-            {"id": "azuris_palace", "name": "Palazzo sul Mare", "x": 65, "y": 68},
-        ]
-    },
-    "umbria": {
-        "name": "Regno d'Umbria",
-        "color": "#9932CC",
-        "regions": [
-            {"id": "umbria_castle", "name": "Castello delle Ombre", "x": 80, "y": 45},
-            {"id": "umbria_mist", "name": "Valle della Nebbia", "x": 75, "y": 42},
-            {"id": "umbria_crypt", "name": "Cripte Antiche", "x": 85, "y": 42},
-            {"id": "umbria_swamp", "name": "Palude Oscura", "x": 78, "y": 48},
-            {"id": "umbria_ruins", "name": "Rovine Maledette", "x": 88, "y": 48},
-            {"id": "umbria_tower", "name": "Torre dei Fantasmi", "x": 72, "y": 52},
-            {"id": "umbria_graveyard", "name": "Cimitero Antico", "x": 82, "y": 52},
-            {"id": "umbria_forest", "name": "Foresta Stregata", "x": 90, "y": 55},
-            {"id": "umbria_lake", "name": "Lago Nero", "x": 76, "y": 58},
-            {"id": "umbria_gate", "name": "Porta dell'Ombra", "x": 85, "y": 58},
-        ]
-    },
-    "terranova": {
-        "name": "Terre di Terranova",
-        "color": "#CD853F",
-        "regions": [
-            {"id": "terranova_plains", "name": "Grandi Pianure", "x": 50, "y": 75},
-            {"id": "terranova_canyon", "name": "Canyon Rosso", "x": 45, "y": 72},
-            {"id": "terranova_mesa", "name": "Altopiano", "x": 55, "y": 72},
-            {"id": "terranova_oasis", "name": "Oasi Verde", "x": 48, "y": 78},
-            {"id": "terranova_desert", "name": "Deserto Dorato", "x": 58, "y": 78},
-            {"id": "terranova_nomad", "name": "Campo Nomadi", "x": 42, "y": 82},
-            {"id": "terranova_ruins", "name": "Rovine Perdute", "x": 52, "y": 82},
-            {"id": "terranova_well", "name": "Pozzo Sacro", "x": 62, "y": 82},
-            {"id": "terranova_dunes", "name": "Dune Eterne", "x": 48, "y": 88},
-            {"id": "terranova_temple", "name": "Tempio Sepolto", "x": 55, "y": 90},
-        ]
-    }
-}
+# Load fantasy map data from JSON file
+import json
+import os
 
-# Adiacenze tra regioni (interne allo stato + tra stati confinanti)
+def load_fantasy_map():
+    """Load fantasy map data from JSON file"""
+    map_file = os.path.join(os.path.dirname(__file__), "data", "fantasy_map.json")
+    with open(map_file, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+MAP_DATA = load_fantasy_map()
+FANTASY_STATES = MAP_DATA["states"]
+
+# Build adjacency map
 TERRITORY_ADJACENCIES = {}
 
-# Genera adiacenze interne per ogni stato (ogni regione è connessa alle vicine)
+# Generate internal adjacencies for each state (regions are connected to nearby ones)
 for state_id, state_data in FANTASY_STATES.items():
     regions = state_data["regions"]
     for i, region in enumerate(regions):
         adj = []
-        # Connetti alle regioni vicine nello stesso stato
+        # Connect to nearby regions in the same state
         for j, other in enumerate(regions):
             if i != j:
-                # Calcola distanza
+                # Calculate distance
                 dx = abs(region["x"] - other["x"])
                 dy = abs(region["y"] - other["y"])
-                if dx <= 12 and dy <= 12:  # Regioni vicine
+                if dx <= MAP_DATA.get("adjacency_distance", 12) and dy <= MAP_DATA.get("adjacency_distance", 12):
                     adj.append(other["id"])
         TERRITORY_ADJACENCIES[region["id"]] = adj
 
-# Aggiungi connessioni tra stati confinanti
-STATE_BORDERS = [
-    ("nordheim", "valdoria", ["nordheim_pass", "nordheim_tower"], ["valdoria_gardens", "valdoria_fields"]),
-    ("nordheim", "silvana", ["nordheim_mine", "nordheim_mountain"], ["silvana_elven", "silvana_grove"]),
-    ("valdoria", "drakmoor", ["valdoria_harbor", "valdoria_temple"], ["drakmoor_wasteland", "drakmoor_fortress"]),
-    ("silvana", "meridia", ["silvana_border", "silvana_ancient"], ["meridia_capital", "meridia_vineyard"]),
-    ("valdoria", "meridia", ["valdoria_bridge", "valdoria_fields"], ["meridia_hills", "meridia_road"]),
-    ("meridia", "azuris", ["meridia_port", "meridia_lighthouse"], ["azuris_main", "azuris_fishing"]),
-    ("azuris", "umbria", ["azuris_secret", "azuris_palace"], ["umbria_tower", "umbria_lake"]),
-    ("drakmoor", "umbria", ["drakmoor_bridge", "drakmoor_mines"], ["umbria_mist", "umbria_castle"]),
-    ("meridia", "terranova", ["meridia_temple", "meridia_villa"], ["terranova_plains", "terranova_canyon"]),
-    ("azuris", "terranova", ["azuris_shipyard", "azuris_palace"], ["terranova_oasis", "terranova_desert"]),
-    ("umbria", "terranova", ["umbria_gate", "umbria_lake"], ["terranova_well", "terranova_ruins"]),
-]
-
-for border in STATE_BORDERS:
-    state1, state2, regions1, regions2 = border
+# Add connections between bordering states
+for border in MAP_DATA["state_borders"]:
+    regions1 = border["regions1"]
+    regions2 = border["regions2"]
     for r1 in regions1:
         for r2 in regions2:
             if r1 in TERRITORY_ADJACENCIES and r2 not in TERRITORY_ADJACENCIES[r1]:
@@ -485,6 +353,64 @@ QUESTIONS_GENERALE = [
     {"category": "Sport", "question": "Chi è il miglior marcatore della storia del calcio?", "options": ["Pelé", "Maradona", "Messi", "Cristiano Ronaldo"], "correct_answer": 3},
     {"category": "Sport", "question": "Quanti giocatori ci sono in una squadra di pallavolo?", "options": ["5", "6", "7", "8"], "correct_answer": 1},
     {"category": "Sport", "question": "In quale anno l'Italia vinse il Mondiale di calcio l'ultima volta?", "options": ["2002", "2006", "2010", "2014"], "correct_answer": 1},
+    
+    # CINEMA E TV (15 domande)
+    {"category": "Cinema", "question": "Chi ha diretto 'Titanic'?", "options": ["Steven Spielberg", "James Cameron", "Martin Scorsese", "Christopher Nolan"], "correct_answer": 1},
+    {"category": "Cinema", "question": "In quale saga appare Darth Vader?", "options": ["Star Trek", "Star Wars", "Matrix", "Alien"], "correct_answer": 1},
+    {"category": "Cinema", "question": "Chi interpreta Iron Man nel MCU?", "options": ["Chris Evans", "Chris Hemsworth", "Robert Downey Jr.", "Mark Ruffalo"], "correct_answer": 2},
+    {"category": "Cinema", "question": "Quale film ha vinto l'Oscar 2024 come miglior film?", "options": ["Barbie", "Oppenheimer", "Killers of the Flower Moon", "Poor Things"], "correct_answer": 1},
+    {"category": "Cinema", "question": "Chi ha creato la saga de 'Il Padrino'?", "options": ["Martin Scorsese", "Francis Ford Coppola", "Brian De Palma", "Ridley Scott"], "correct_answer": 1},
+    {"category": "Cinema", "question": "In quale anno uscì il primo 'Harry Potter'?", "options": ["1999", "2001", "2003", "2005"], "correct_answer": 1},
+    {"category": "Cinema", "question": "Chi doppia Woody in 'Toy Story' (versione originale)?", "options": ["Tim Allen", "Tom Hanks", "Jim Carrey", "Robin Williams"], "correct_answer": 1},
+    {"category": "Cinema", "question": "Quale attore ha interpretato Joker nel 2019?", "options": ["Heath Ledger", "Jared Leto", "Joaquin Phoenix", "Jack Nicholson"], "correct_answer": 2},
+    {"category": "Cinema", "question": "In che anno fu rilasciato il primo film di James Bond?", "options": ["1952", "1962", "1972", "1982"], "correct_answer": 1},
+    {"category": "Cinema", "question": "Quale serie TV ha il Trono di Spade?", "options": ["Il Signore degli Anelli", "Game of Thrones", "The Witcher", "House of the Dragon"], "correct_answer": 1},
+    {"category": "Cinema", "question": "Chi ha diretto 'Inception'?", "options": ["Christopher Nolan", "Denis Villeneuve", "Ridley Scott", "David Fincher"], "correct_answer": 0},
+    {"category": "Cinema", "question": "Quale attore italiano ha vinto l'Oscar?", "options": ["Marcello Mastroianni", "Roberto Benigni", "Sophia Loren", "Entrambi B e C"], "correct_answer": 3},
+    {"category": "Cinema", "question": "In quale film appare il personaggio Neo?", "options": ["Blade Runner", "Matrix", "Tron", "Ready Player One"], "correct_answer": 1},
+    {"category": "Cinema", "question": "Quanti film di 'Avengers' ci sono?", "options": ["2", "3", "4", "5"], "correct_answer": 2},
+    {"category": "Cinema", "question": "Chi ha creato la serie 'Breaking Bad'?", "options": ["Vince Gilligan", "David Chase", "Matthew Weiner", "Aaron Sorkin"], "correct_answer": 0},
+    
+    # MUSICA (15 domande)
+    {"category": "Musica", "question": "Quale gruppo ha cantato 'Bohemian Rhapsody'?", "options": ["The Beatles", "Led Zeppelin", "Queen", "Pink Floyd"], "correct_answer": 2},
+    {"category": "Musica", "question": "Di che nazionalità erano i Beatles?", "options": ["Americana", "Inglese", "Irlandese", "Scozzese"], "correct_answer": 1},
+    {"category": "Musica", "question": "Chi è il 'Re del Pop'?", "options": ["Elvis Presley", "Prince", "Michael Jackson", "Freddie Mercury"], "correct_answer": 2},
+    {"category": "Musica", "question": "Quante corde ha una chitarra classica?", "options": ["4", "5", "6", "8"], "correct_answer": 2},
+    {"category": "Musica", "question": "Chi ha composto 'La Traviata'?", "options": ["Puccini", "Verdi", "Rossini", "Donizetti"], "correct_answer": 1},
+    {"category": "Musica", "question": "Quale strumento suonava Mozart da bambino?", "options": ["Violino", "Pianoforte", "Flauto", "Tutti questi"], "correct_answer": 3},
+    {"category": "Musica", "question": "Chi ha cantato 'Like a Virgin'?", "options": ["Whitney Houston", "Madonna", "Cyndi Lauper", "Janet Jackson"], "correct_answer": 1},
+    {"category": "Musica", "question": "Quale band ha suonato 'Stairway to Heaven'?", "options": ["Deep Purple", "Black Sabbath", "Led Zeppelin", "The Who"], "correct_answer": 2},
+    {"category": "Musica", "question": "Sanremo è famoso per...", "options": ["Il carnevale", "Il festival della canzone", "La regata", "Il palio"], "correct_answer": 1},
+    {"category": "Musica", "question": "Chi ha composto la colonna sonora de 'Il Buono, il Brutto, il Cattivo'?", "options": ["John Williams", "Hans Zimmer", "Ennio Morricone", "Nino Rota"], "correct_answer": 2},
+    {"category": "Musica", "question": "Quale cantante italiano è noto come 'Il Volo'?", "options": ["È un trio", "Eros Ramazzotti", "Andrea Bocelli", "Zucchero"], "correct_answer": 0},
+    {"category": "Musica", "question": "Quanti tasti ha un pianoforte standard?", "options": ["66", "76", "88", "96"], "correct_answer": 2},
+    {"category": "Musica", "question": "Chi ha cantato 'Nel blu dipinto di blu' (Volare)?", "options": ["Adriano Celentano", "Domenico Modugno", "Lucio Dalla", "Mina"], "correct_answer": 1},
+    {"category": "Musica", "question": "Quale strumento è tipico del jazz?", "options": ["Fisarmonica", "Sassofono", "Mandolino", "Arpa"], "correct_answer": 1},
+    {"category": "Musica", "question": "Chi è considerato il padre della musica classica?", "options": ["Mozart", "Bach", "Beethoven", "Haydn"], "correct_answer": 1},
+    
+    # TECNOLOGIA (10 domande)
+    {"category": "Tecnologia", "question": "Chi ha fondato Apple?", "options": ["Bill Gates", "Steve Jobs", "Mark Zuckerberg", "Jeff Bezos"], "correct_answer": 1},
+    {"category": "Tecnologia", "question": "Cosa significa 'WWW'?", "options": ["World Wide Web", "World Web Wide", "Wide World Web", "Web World Wide"], "correct_answer": 0},
+    {"category": "Tecnologia", "question": "In che anno è stato fondato Facebook?", "options": ["2002", "2004", "2006", "2008"], "correct_answer": 1},
+    {"category": "Tecnologia", "question": "Quale azienda produce l'iPhone?", "options": ["Samsung", "Google", "Apple", "Microsoft"], "correct_answer": 2},
+    {"category": "Tecnologia", "question": "Chi ha inventato il telefono?", "options": ["Edison", "Marconi", "Bell", "Tesla"], "correct_answer": 2},
+    {"category": "Tecnologia", "question": "Cosa significa 'AI'?", "options": ["Artificial Intelligence", "Automated Internet", "Advanced Interface", "Analog Input"], "correct_answer": 0},
+    {"category": "Tecnologia", "question": "Chi ha fondato Microsoft?", "options": ["Steve Jobs", "Bill Gates", "Larry Page", "Elon Musk"], "correct_answer": 1},
+    {"category": "Tecnologia", "question": "Cos'è un byte?", "options": ["Un virus", "Un'unità di misura dati", "Un programma", "Un sito web"], "correct_answer": 1},
+    {"category": "Tecnologia", "question": "In che anno è nato YouTube?", "options": ["2003", "2005", "2007", "2009"], "correct_answer": 1},
+    {"category": "Tecnologia", "question": "Quale azienda ha creato Android?", "options": ["Apple", "Microsoft", "Google", "Samsung"], "correct_answer": 2},
+    
+    # NATURA E ANIMALI (10 domande)
+    {"category": "Natura", "question": "Qual è l'animale più veloce del mondo?", "options": ["Leone", "Ghepardo", "Cavallo", "Antilope"], "correct_answer": 1},
+    {"category": "Natura", "question": "Qual è l'animale più grande del mondo?", "options": ["Elefante", "Balena blu", "Giraffa", "Ippopotamo"], "correct_answer": 1},
+    {"category": "Natura", "question": "Quanto vive in media una tartaruga gigante?", "options": ["50 anni", "100 anni", "150 anni", "200 anni"], "correct_answer": 2},
+    {"category": "Natura", "question": "Quale animale può ruotare la testa di 270 gradi?", "options": ["Gufo", "Giraffa", "Camaleonte", "Fenicottero"], "correct_answer": 0},
+    {"category": "Natura", "question": "Qual è il fiore nazionale dell'Italia?", "options": ["Rosa", "Giglio", "Margherita", "Stella alpina"], "correct_answer": 3},
+    {"category": "Natura", "question": "Quanti cuori ha un polpo?", "options": ["1", "2", "3", "4"], "correct_answer": 2},
+    {"category": "Natura", "question": "Quale uccello non sa volare?", "options": ["Pinguino", "Aquila", "Falco", "Airone"], "correct_answer": 0},
+    {"category": "Natura", "question": "Cos'è la fotosintesi?", "options": ["Un tipo di fotografia", "Come le piante producono cibo", "Una malattia", "Un fenomeno meteorologico"], "correct_answer": 1},
+    {"category": "Natura", "question": "Quale albero perde le foglie in autunno?", "options": ["Pino", "Abete", "Quercia", "Cipresso"], "correct_answer": 2},
+    {"category": "Natura", "question": "Qual è il deserto più grande del mondo?", "options": ["Sahara", "Gobi", "Kalahari", "Antartico"], "correct_answer": 3},
 ]
 
 QUESTIONS_ELEMENTARI = [
@@ -553,6 +479,35 @@ QUESTIONS_ELEMENTARI = [
     {"category": "Sport", "question": "Cosa si vince in una gara?", "options": ["Un libro", "Una medaglia", "Un quaderno", "Una penna"], "correct_answer": 1},
     {"category": "Sport", "question": "La bicicletta ha...", "options": ["Una ruota", "Due ruote", "Tre ruote", "Quattro ruote"], "correct_answer": 1},
     {"category": "Sport", "question": "Nel golf si usa...", "options": ["Una racchetta", "Una mazza", "Un bastone", "Le mani"], "correct_answer": 1},
+    
+    # ANIMALI (15 domande aggiuntive)
+    {"category": "Animali", "question": "Quale animale fa 'bau bau'?", "options": ["Gatto", "Cane", "Mucca", "Gallina"], "correct_answer": 1},
+    {"category": "Animali", "question": "Quale animale fa 'miao'?", "options": ["Cane", "Gatto", "Topo", "Coniglio"], "correct_answer": 1},
+    {"category": "Animali", "question": "Dove vivono i pesci?", "options": ["Nel cielo", "Nell'acqua", "Sotto terra", "Sugli alberi"], "correct_answer": 1},
+    {"category": "Animali", "question": "Cosa mangiano i conigli?", "options": ["Carne", "Carote", "Pesce", "Pane"], "correct_answer": 1},
+    {"category": "Animali", "question": "Quale animale ha la proboscide?", "options": ["Giraffa", "Leone", "Elefante", "Zebra"], "correct_answer": 2},
+    {"category": "Animali", "question": "Quale animale ha il collo lungo?", "options": ["Elefante", "Giraffa", "Ippopotamo", "Rinoceronte"], "correct_answer": 1},
+    {"category": "Animali", "question": "I pesci hanno...", "options": ["Zampe", "Ali", "Pinne", "Braccia"], "correct_answer": 2},
+    {"category": "Animali", "question": "Cosa produce la mucca?", "options": ["Uova", "Latte", "Miele", "Lana"], "correct_answer": 1},
+    {"category": "Animali", "question": "Cosa produce la gallina?", "options": ["Latte", "Uova", "Miele", "Lana"], "correct_answer": 1},
+    {"category": "Animali", "question": "Quale animale salta?", "options": ["Serpente", "Tartaruga", "Coniglio", "Pesce"], "correct_answer": 2},
+    {"category": "Animali", "question": "Dove vive il leone?", "options": ["Nel mare", "Nella giungla", "Nel polo nord", "Nel deserto di ghiaccio"], "correct_answer": 1},
+    {"category": "Animali", "question": "Quale animale vola?", "options": ["Pesce", "Uccello", "Gatto", "Cane"], "correct_answer": 1},
+    {"category": "Animali", "question": "L'ape produce...", "options": ["Latte", "Uova", "Miele", "Lana"], "correct_answer": 2},
+    {"category": "Animali", "question": "Il cane è l'amico di...", "options": ["Il gatto", "L'uomo", "Il topo", "La gallina"], "correct_answer": 1},
+    {"category": "Animali", "question": "Quale animale ha le strisce bianche e nere?", "options": ["Tigre", "Leone", "Zebra", "Ghepardo"], "correct_answer": 2},
+    
+    # MATEMATICA FACILE (10 domande)
+    {"category": "Matematica", "question": "Quanto fa 2 + 2?", "options": ["3", "4", "5", "6"], "correct_answer": 1},
+    {"category": "Matematica", "question": "Quanto fa 5 - 3?", "options": ["1", "2", "3", "4"], "correct_answer": 1},
+    {"category": "Matematica", "question": "Quanto fa 3 x 2?", "options": ["5", "6", "7", "8"], "correct_answer": 1},
+    {"category": "Matematica", "question": "Quante dita hai in una mano?", "options": ["4", "5", "6", "10"], "correct_answer": 1},
+    {"category": "Matematica", "question": "Quale numero viene dopo il 9?", "options": ["8", "10", "11", "12"], "correct_answer": 1},
+    {"category": "Matematica", "question": "Quanto fa 10 - 5?", "options": ["3", "4", "5", "6"], "correct_answer": 2},
+    {"category": "Matematica", "question": "Quanti giorni ha una settimana?", "options": ["5", "6", "7", "8"], "correct_answer": 2},
+    {"category": "Matematica", "question": "Quanto fa 1 + 1?", "options": ["1", "2", "3", "4"], "correct_answer": 1},
+    {"category": "Matematica", "question": "Quante ore ha un giorno?", "options": ["12", "20", "24", "30"], "correct_answer": 2},
+    {"category": "Matematica", "question": "Quanti mesi ha un anno?", "options": ["10", "11", "12", "13"], "correct_answer": 2},
 ]
 
 async def seed_questions():

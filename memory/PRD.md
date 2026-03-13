@@ -50,6 +50,10 @@ Gioco misto tra Risiko e Trivial Pursuit con territori da conquistare. Il flusso
 ## Bug Risolti (Marzo 2025)
 - [x] **Mappa non visibile**: Risolto problema di z-index dove l'overlay gradiente copriva l'SVG della mappa
 
+## Miglioramenti (Marzo 2025)
+- [x] **Database domande ampliato**: Da 131 a 206 domande trivia (aggiunte categorie Cinema, Musica, Tecnologia, Natura, Animali, Matematica)
+- [x] **Refactoring mappa**: Dati della mappa fantasy spostati da hardcoded in server.py a file JSON separato (`/app/backend/data/fantasy_map.json`)
+
 ## Backlog P0 (Priorità Alta)
 - [ ] Migliorare responsiveness su mobile
 - [ ] Aggiungere più domande al database

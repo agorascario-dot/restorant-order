@@ -78,87 +78,115 @@ const GameMap = ({ territories, players, selectedTerritory, onTerritoryClick, cu
           Mare Nostrum
         </text>
         
-        {/* Territory paths */}
+        {/* Territory paths or circles */}
         {territories.map((territory) => {
           const playerColor = getPlayerColor(territory.owner_id);
           const isSelected = selectedTerritory?.id === territory.id;
           const attackable = canAttack(territory);
           const owned = isOwned(territory);
           
+          // Check if territory has path data (new format) or x,y coordinates (old format)
+          const hasPath = territory.path && territory.path.length > 0;
+          
           return (
             <g key={territory.id} className="territory-group">
-              {/* Territory shape */}
-              <path
-                d={territory.path}
-                fill={playerColor}
-                stroke={isSelected ? "#FFD700" : attackable ? "#FF4444" : "#1a1a1a"}
-                strokeWidth={isSelected ? 5 : attackable ? 4 : 2}
-                opacity={(!selectedTerritory || isSelected || attackable || owned) ? 0.95 : 0.6}
-                filter={isSelected ? "url(#selectedGlow)" : "url(#dropShadow)"}
-                onClick={() => onTerritoryClick(territory)}
-                style={{ 
-                  cursor: 'pointer',
-                  transition: 'all 0.3s ease'
-                }}
-                className={`hover:opacity-100 ${attackable ? 'animate-pulse' : ''}`}
-                data-testid={`territory-${territory.id}`}
-              />
-              
-              {/* Territory texture overlay */}
-              <path
-                d={territory.path}
-                fill="url(#landTexture)"
-                pointerEvents="none"
-                opacity="0.5"
-              />
-              
-              {/* Inner border for depth */}
-              <path
-                d={territory.path}
-                fill="none"
-                stroke="rgba(255,255,255,0.15)"
-                strokeWidth="1"
-                pointerEvents="none"
-              />
-              
-              {/* Territory name */}
-              <text
-                x={territory.labelX}
-                y={territory.labelY - 12}
-                textAnchor="middle"
-                fill="#ffffff"
-                fontSize="11"
-                fontWeight="bold"
-                fontFamily="Cinzel, serif"
-                pointerEvents="none"
-                style={{ 
-                  textShadow: '2px 2px 3px rgba(0,0,0,0.9)',
-                  letterSpacing: '0.5px'
-                }}
-              >
-                {territory.name}
-              </text>
-              
-              {/* Troop count badge */}
-              <circle
-                cx={territory.labelX}
-                cy={territory.labelY + 8}
-                r="14"
-                fill="rgba(0,0,0,0.8)"
-                stroke={playerColor}
-                strokeWidth="2.5"
-              />
-              <text
-                x={territory.labelX}
-                y={territory.labelY + 13}
-                textAnchor="middle"
-                fill="#ffffff"
-                fontSize="14"
-                fontWeight="bold"
-                pointerEvents="none"
-              >
-                {territory.troops}
-              </text>
+              {hasPath ? (
+                /* New format: Polygon territories */
+                <>
+                  <path
+                    d={territory.path}
+                    fill={playerColor}
+                    stroke={isSelected ? "#FFD700" : attackable ? "#FF4444" : "#1a1a1a"}
+                    strokeWidth={isSelected ? 5 : attackable ? 4 : 2}
+                    opacity={(!selectedTerritory || isSelected || attackable || owned) ? 0.95 : 0.6}
+                    filter={isSelected ? "url(#selectedGlow)" : "url(#dropShadow)"}
+                    onClick={() => onTerritoryClick(territory)}
+                    style={{ cursor: 'pointer', transition: 'all 0.3s ease' }}
+                    className={`hover:opacity-100 ${attackable ? 'animate-pulse' : ''}`}
+                    data-testid={`territory-${territory.id}`}
+                  />
+                  <path
+                    d={territory.path}
+                    fill="url(#landTexture)"
+                    pointerEvents="none"
+                    opacity="0.5"
+                  />
+                  <text
+                    x={territory.labelX}
+                    y={territory.labelY - 12}
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="11"
+                    fontWeight="bold"
+                    fontFamily="Cinzel, serif"
+                    pointerEvents="none"
+                    style={{ textShadow: '2px 2px 3px rgba(0,0,0,0.9)' }}
+                  >
+                    {territory.name}
+                  </text>
+                  <circle
+                    cx={territory.labelX}
+                    cy={territory.labelY + 8}
+                    r="14"
+                    fill="rgba(0,0,0,0.8)"
+                    stroke={playerColor}
+                    strokeWidth="2.5"
+                  />
+                  <text
+                    x={territory.labelX}
+                    y={territory.labelY + 13}
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="14"
+                    fontWeight="bold"
+                    pointerEvents="none"
+                  >
+                    {territory.troops}
+                  </text>
+                </>
+              ) : (
+                /* Old format: Circle territories */
+                <>
+                  <circle
+                    cx={territory.x * 12}
+                    cy={territory.y * 9}
+                    r="28"
+                    fill={playerColor}
+                    stroke={isSelected ? "#FFD700" : attackable ? "#FF4444" : "#1a1a1a"}
+                    strokeWidth={isSelected ? 4 : attackable ? 3 : 2}
+                    opacity={(!selectedTerritory || isSelected || attackable || owned) ? 0.95 : 0.6}
+                    filter={isSelected ? "url(#selectedGlow)" : "url(#dropShadow)"}
+                    onClick={() => onTerritoryClick(territory)}
+                    style={{ cursor: 'pointer', transition: 'all 0.3s ease' }}
+                    className={`hover:opacity-100 ${attackable ? 'animate-pulse' : ''}`}
+                    data-testid={`territory-${territory.id}`}
+                  />
+                  <text
+                    x={territory.x * 12}
+                    y={territory.y * 9 - 10}
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="9"
+                    fontWeight="bold"
+                    fontFamily="Cinzel, serif"
+                    pointerEvents="none"
+                    style={{ textShadow: '1px 1px 2px rgba(0,0,0,0.9)' }}
+                  >
+                    {territory.name}
+                  </text>
+                  <text
+                    x={territory.x * 12}
+                    y={territory.y * 9 + 5}
+                    textAnchor="middle"
+                    fill="#ffffff"
+                    fontSize="16"
+                    fontWeight="bold"
+                    pointerEvents="none"
+                  >
+                    {territory.troops}
+                  </text>
+                </>
+              )}
             </g>
           );
         })}

@@ -15,10 +15,11 @@ Gioco misto tra Risiko e Trivial Pursuit con territori da conquistare. Il flusso
 
 ## Requisiti Core (Implementati)
 - [x] Multiplayer locale e online (2-8 giocatori)
-- [x] **Mappa Mediterraneo Antico realistica** con 42 province come poligoni colorati (non più pallini)
+- [x] **Mappa IMPERIVM ROMANVM** realistica con 41 province come poligoni colorati
 - [x] Province colorate interamente con il colore del giocatore proprietario
+- [x] Province: Britannia, Gallia (4), Germania (2), Hispania (3), Italia (3), Corsica, Sardinia, Sicilia, Mauretania, Numidia, Africa, Cyrenaica, Aegyptus, Dalmatia, Moesia, Dacia, Thracia, Macedonia, Achaia, Epirus, Creta, Asia, Bithynia, Galatia, Cappadocia, Lycia, Cilicia, Syria, Judaea, Arabia Petraea
 - [x] 2 modalità domande: cultura generale + scuola elementare
-- [x] Stile Impero Romano con titolo "MARE NOSTRUM"
+- [x] Stile Impero Romano con titolo "IMPERIVM ROMANVM" e "Mare Nostrum"
 - [x] Autenticazione JWT
 - [x] Sistema turni con polling HTTP per aggiornamenti real-time
 - [x] Attacco basato su adiacenza territori

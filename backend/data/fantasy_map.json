@@ -1,201 +1,237 @@
 {
+  "map_name": "Mediterraneo Antico",
+  "map_theme": "roman_empire",
   "states": {
-    "nordheim": {
-      "name": "Regno di Nordheim",
+    "italia": {
+      "name": "Italia",
+      "color": "#C41E3A",
+      "regions": [
+        {"id": "roma", "name": "Roma", "x": 47, "y": 38},
+        {"id": "latium", "name": "Latium", "x": 49, "y": 42},
+        {"id": "campania", "name": "Campania", "x": 51, "y": 46},
+        {"id": "apulia", "name": "Apulia", "x": 55, "y": 44},
+        {"id": "calabria", "name": "Calabria", "x": 53, "y": 50},
+        {"id": "sicilia", "name": "Sicilia", "x": 49, "y": 54},
+        {"id": "sardinia", "name": "Sardinia", "x": 40, "y": 48},
+        {"id": "corsica", "name": "Corsica", "x": 40, "y": 40},
+        {"id": "venetia", "name": "Venetia", "x": 48, "y": 30},
+        {"id": "liguria", "name": "Liguria", "x": 42, "y": 34}
+      ]
+    },
+    "gallia": {
+      "name": "Gallia",
       "color": "#4A90D9",
       "regions": [
-        {"id": "nordheim_capital", "name": "Fortezza di Ghiaccio", "x": 25, "y": 8},
-        {"id": "nordheim_frost", "name": "Valle del Gelo", "x": 20, "y": 12},
-        {"id": "nordheim_wolf", "name": "Bosco dei Lupi", "x": 30, "y": 10},
-        {"id": "nordheim_mountain", "name": "Picchi Innevati", "x": 15, "y": 15},
-        {"id": "nordheim_lake", "name": "Lago Ghiacciato", "x": 25, "y": 18},
-        {"id": "nordheim_village", "name": "Villaggio dei Cacciatori", "x": 35, "y": 14},
-        {"id": "nordheim_mine", "name": "Miniere di Ferro", "x": 18, "y": 20},
-        {"id": "nordheim_port", "name": "Porto del Nord", "x": 28, "y": 22},
-        {"id": "nordheim_tower", "name": "Torre di Vedetta", "x": 33, "y": 18},
-        {"id": "nordheim_pass", "name": "Passo del Vento", "x": 38, "y": 20}
+        {"id": "gallia_narbonensis", "name": "Narbonensis", "x": 32, "y": 38},
+        {"id": "gallia_lugdunensis", "name": "Lugdunensis", "x": 28, "y": 30},
+        {"id": "gallia_aquitania", "name": "Aquitania", "x": 22, "y": 36},
+        {"id": "gallia_belgica", "name": "Belgica", "x": 32, "y": 22},
+        {"id": "massilia", "name": "Massilia", "x": 35, "y": 40},
+        {"id": "lutetia", "name": "Lutetia", "x": 28, "y": 24},
+        {"id": "burdigala", "name": "Burdigala", "x": 20, "y": 32},
+        {"id": "narbo", "name": "Narbo", "x": 28, "y": 40},
+        {"id": "tolosa", "name": "Tolosa", "x": 24, "y": 40},
+        {"id": "arelate", "name": "Arelate", "x": 34, "y": 36}
       ]
     },
-    "valdoria": {
-      "name": "Impero di Valdoria",
-      "color": "#D4AF37",
-      "regions": [
-        {"id": "valdoria_capital", "name": "Città d'Oro", "x": 50, "y": 10},
-        {"id": "valdoria_palace", "name": "Palazzo Imperiale", "x": 55, "y": 8},
-        {"id": "valdoria_gardens", "name": "Giardini Reali", "x": 45, "y": 12},
-        {"id": "valdoria_market", "name": "Grande Mercato", "x": 52, "y": 15},
-        {"id": "valdoria_temple", "name": "Tempio del Sole", "x": 58, "y": 12},
-        {"id": "valdoria_academy", "name": "Accademia Arcana", "x": 48, "y": 18},
-        {"id": "valdoria_arena", "name": "Arena dei Campioni", "x": 55, "y": 20},
-        {"id": "valdoria_harbor", "name": "Porto Dorato", "x": 60, "y": 16},
-        {"id": "valdoria_fields", "name": "Campi Dorati", "x": 42, "y": 20},
-        {"id": "valdoria_bridge", "name": "Ponte dei Re", "x": 50, "y": 22}
-      ]
-    },
-    "silvana": {
-      "name": "Foresta di Silvana",
-      "color": "#228B22",
-      "regions": [
-        {"id": "silvana_heart", "name": "Cuore della Foresta", "x": 15, "y": 35},
-        {"id": "silvana_elven", "name": "Città Elfica", "x": 10, "y": 30},
-        {"id": "silvana_grove", "name": "Boschetto Sacro", "x": 20, "y": 32},
-        {"id": "silvana_river", "name": "Fiume Argenteo", "x": 12, "y": 38},
-        {"id": "silvana_clearing", "name": "Radura Incantata", "x": 18, "y": 42},
-        {"id": "silvana_treehouse", "name": "Case sugli Alberi", "x": 25, "y": 35},
-        {"id": "silvana_spring", "name": "Sorgente Magica", "x": 8, "y": 42},
-        {"id": "silvana_border", "name": "Confine Boscoso", "x": 22, "y": 45},
-        {"id": "silvana_ancient", "name": "Albero Antico", "x": 15, "y": 48},
-        {"id": "silvana_path", "name": "Sentiero Nascosto", "x": 28, "y": 40}
-      ]
-    },
-    "drakmoor": {
-      "name": "Terre di Drakmoor",
-      "color": "#8B0000",
-      "regions": [
-        {"id": "drakmoor_fortress", "name": "Fortezza Nera", "x": 75, "y": 12},
-        {"id": "drakmoor_volcano", "name": "Monte Fuoco", "x": 80, "y": 8},
-        {"id": "drakmoor_wasteland", "name": "Terre Desolate", "x": 70, "y": 15},
-        {"id": "drakmoor_cave", "name": "Caverne del Drago", "x": 85, "y": 14},
-        {"id": "drakmoor_lava", "name": "Fiume di Lava", "x": 78, "y": 18},
-        {"id": "drakmoor_pit", "name": "Fossa dell'Ombra", "x": 72, "y": 20},
-        {"id": "drakmoor_tower", "name": "Torre del Mago Nero", "x": 82, "y": 22},
-        {"id": "drakmoor_mines", "name": "Miniere di Ossidiana", "x": 68, "y": 25},
-        {"id": "drakmoor_bridge", "name": "Ponte di Pietra", "x": 75, "y": 25},
-        {"id": "drakmoor_gate", "name": "Cancello Infernale", "x": 88, "y": 20}
-      ]
-    },
-    "meridia": {
-      "name": "Repubblica di Meridia",
+    "hispania": {
+      "name": "Hispania",
       "color": "#FF8C00",
       "regions": [
-        {"id": "meridia_capital", "name": "Città del Sole", "x": 35, "y": 55},
-        {"id": "meridia_coast", "name": "Costa Dorata", "x": 30, "y": 52},
-        {"id": "meridia_vineyard", "name": "Vigneti", "x": 40, "y": 52},
-        {"id": "meridia_port", "name": "Porto Commerciale", "x": 28, "y": 58},
-        {"id": "meridia_hills", "name": "Colline Soleggiate", "x": 38, "y": 60},
-        {"id": "meridia_lighthouse", "name": "Faro Antico", "x": 25, "y": 62},
-        {"id": "meridia_forum", "name": "Grande Forum", "x": 42, "y": 58},
-        {"id": "meridia_villa", "name": "Villa dei Senatori", "x": 32, "y": 65},
-        {"id": "meridia_road", "name": "Via Imperiale", "x": 45, "y": 62},
-        {"id": "meridia_temple", "name": "Tempio di Marte", "x": 35, "y": 68}
+        {"id": "hispania_tarraconensis", "name": "Tarraconensis", "x": 18, "y": 42},
+        {"id": "hispania_baetica", "name": "Baetica", "x": 10, "y": 52},
+        {"id": "lusitania", "name": "Lusitania", "x": 6, "y": 46},
+        {"id": "carthago_nova", "name": "Carthago Nova", "x": 14, "y": 50},
+        {"id": "tarraco", "name": "Tarraco", "x": 20, "y": 44},
+        {"id": "caesaraugusta", "name": "Caesaraugusta", "x": 16, "y": 44},
+        {"id": "emerita", "name": "Emerita Augusta", "x": 8, "y": 50},
+        {"id": "corduba", "name": "Corduba", "x": 12, "y": 52},
+        {"id": "gades", "name": "Gades", "x": 8, "y": 56},
+        {"id": "hispalis", "name": "Hispalis", "x": 10, "y": 54}
       ]
     },
-    "azuris": {
-      "name": "Isole di Azuris",
-      "color": "#00CED1",
+    "britannia": {
+      "name": "Britannia",
+      "color": "#228B22",
       "regions": [
-        {"id": "azuris_main", "name": "Isola Grande", "x": 60, "y": 55},
-        {"id": "azuris_pearl", "name": "Isola delle Perle", "x": 55, "y": 52},
-        {"id": "azuris_coral", "name": "Baia dei Coralli", "x": 65, "y": 52},
-        {"id": "azuris_lighthouse", "name": "Faro di Cristallo", "x": 58, "y": 58},
-        {"id": "azuris_harbor", "name": "Porto Azzurro", "x": 68, "y": 58},
-        {"id": "azuris_fishing", "name": "Villaggio Pescatori", "x": 52, "y": 60},
-        {"id": "azuris_turtle", "name": "Isola Tartaruga", "x": 62, "y": 62},
-        {"id": "azuris_secret", "name": "Cala Segreta", "x": 70, "y": 62},
-        {"id": "azuris_shipyard", "name": "Cantiere Navale", "x": 55, "y": 65},
-        {"id": "azuris_palace", "name": "Palazzo sul Mare", "x": 65, "y": 68}
+        {"id": "londinium", "name": "Londinium", "x": 28, "y": 14},
+        {"id": "eboracum", "name": "Eboracum", "x": 28, "y": 10},
+        {"id": "camulodunum", "name": "Camulodunum", "x": 30, "y": 14},
+        {"id": "aquae_sulis", "name": "Aquae Sulis", "x": 26, "y": 16},
+        {"id": "deva", "name": "Deva", "x": 24, "y": 12},
+        {"id": "lindum", "name": "Lindum", "x": 28, "y": 12},
+        {"id": "isca", "name": "Isca", "x": 22, "y": 16},
+        {"id": "venta", "name": "Venta", "x": 30, "y": 16},
+        {"id": "caledonia", "name": "Caledonia", "x": 26, "y": 6},
+        {"id": "hadrians_wall", "name": "Vallo di Adriano", "x": 26, "y": 8}
       ]
     },
-    "umbria": {
-      "name": "Regno d'Umbria",
+    "germania": {
+      "name": "Germania",
+      "color": "#8B4513",
+      "regions": [
+        {"id": "germania_superior", "name": "Germania Superior", "x": 38, "y": 26},
+        {"id": "germania_inferior", "name": "Germania Inferior", "x": 36, "y": 20},
+        {"id": "colonia", "name": "Colonia", "x": 36, "y": 22},
+        {"id": "mogontiacum", "name": "Mogontiacum", "x": 38, "y": 24},
+        {"id": "augusta_vindelicorum", "name": "Augusta Vindelicorum", "x": 42, "y": 26},
+        {"id": "raetia", "name": "Raetia", "x": 44, "y": 28},
+        {"id": "noricum", "name": "Noricum", "x": 48, "y": 26},
+        {"id": "pannonia", "name": "Pannonia", "x": 52, "y": 28},
+        {"id": "vindobona", "name": "Vindobona", "x": 50, "y": 26},
+        {"id": "carnuntum", "name": "Carnuntum", "x": 52, "y": 26}
+      ]
+    },
+    "africa": {
+      "name": "Africa",
+      "color": "#D4AF37",
+      "regions": [
+        {"id": "carthago", "name": "Carthago", "x": 44, "y": 58},
+        {"id": "numidia", "name": "Numidia", "x": 38, "y": 60},
+        {"id": "mauretania_tingitana", "name": "Mauretania Tingitana", "x": 10, "y": 62},
+        {"id": "mauretania_caesariensis", "name": "Mauretania Caesariensis", "x": 28, "y": 62},
+        {"id": "africa_proconsularis", "name": "Africa Proconsularis", "x": 48, "y": 60},
+        {"id": "leptis_magna", "name": "Leptis Magna", "x": 54, "y": 64},
+        {"id": "cyrenaica", "name": "Cyrenaica", "x": 62, "y": 66},
+        {"id": "alexandria", "name": "Alexandria", "x": 72, "y": 64},
+        {"id": "aegyptus", "name": "Aegyptus", "x": 76, "y": 68},
+        {"id": "memphis", "name": "Memphis", "x": 74, "y": 72}
+      ]
+    },
+    "graecia": {
+      "name": "Graecia",
       "color": "#9932CC",
       "regions": [
-        {"id": "umbria_castle", "name": "Castello delle Ombre", "x": 80, "y": 45},
-        {"id": "umbria_mist", "name": "Valle della Nebbia", "x": 75, "y": 42},
-        {"id": "umbria_crypt", "name": "Cripte Antiche", "x": 85, "y": 42},
-        {"id": "umbria_swamp", "name": "Palude Oscura", "x": 78, "y": 48},
-        {"id": "umbria_ruins", "name": "Rovine Maledette", "x": 88, "y": 48},
-        {"id": "umbria_tower", "name": "Torre dei Fantasmi", "x": 72, "y": 52},
-        {"id": "umbria_graveyard", "name": "Cimitero Antico", "x": 82, "y": 52},
-        {"id": "umbria_forest", "name": "Foresta Stregata", "x": 90, "y": 55},
-        {"id": "umbria_lake", "name": "Lago Nero", "x": 76, "y": 58},
-        {"id": "umbria_gate", "name": "Porta dell'Ombra", "x": 85, "y": 58}
+        {"id": "achaea", "name": "Achaea", "x": 60, "y": 46},
+        {"id": "macedonia", "name": "Macedonia", "x": 58, "y": 38},
+        {"id": "thracia", "name": "Thracia", "x": 64, "y": 34},
+        {"id": "moesia", "name": "Moesia", "x": 58, "y": 32},
+        {"id": "dalmatia", "name": "Dalmatia", "x": 54, "y": 34},
+        {"id": "epirus", "name": "Epirus", "x": 58, "y": 42},
+        {"id": "athenae", "name": "Athenae", "x": 62, "y": 48},
+        {"id": "sparta", "name": "Sparta", "x": 60, "y": 50},
+        {"id": "creta", "name": "Creta", "x": 64, "y": 56},
+        {"id": "byzantium", "name": "Byzantium", "x": 68, "y": 36}
       ]
     },
-    "terranova": {
-      "name": "Terre di Terranova",
+    "asia": {
+      "name": "Asia Minor",
+      "color": "#00CED1",
+      "regions": [
+        {"id": "asia_province", "name": "Asia", "x": 72, "y": 42},
+        {"id": "bithynia", "name": "Bithynia", "x": 70, "y": 36},
+        {"id": "galatia", "name": "Galatia", "x": 76, "y": 40},
+        {"id": "cappadocia", "name": "Cappadocia", "x": 82, "y": 42},
+        {"id": "cilicia", "name": "Cilicia", "x": 78, "y": 48},
+        {"id": "ephesus", "name": "Ephesus", "x": 70, "y": 44},
+        {"id": "pontus", "name": "Pontus", "x": 80, "y": 34},
+        {"id": "lycia", "name": "Lycia", "x": 72, "y": 50},
+        {"id": "pamphylia", "name": "Pamphylia", "x": 74, "y": 48},
+        {"id": "pergamum", "name": "Pergamum", "x": 70, "y": 40}
+      ]
+    },
+    "oriens": {
+      "name": "Oriens",
       "color": "#CD853F",
       "regions": [
-        {"id": "terranova_plains", "name": "Grandi Pianure", "x": 50, "y": 75},
-        {"id": "terranova_canyon", "name": "Canyon Rosso", "x": 45, "y": 72},
-        {"id": "terranova_mesa", "name": "Altopiano", "x": 55, "y": 72},
-        {"id": "terranova_oasis", "name": "Oasi Verde", "x": 48, "y": 78},
-        {"id": "terranova_desert", "name": "Deserto Dorato", "x": 58, "y": 78},
-        {"id": "terranova_nomad", "name": "Campo Nomadi", "x": 42, "y": 82},
-        {"id": "terranova_ruins", "name": "Rovine Perdute", "x": 52, "y": 82},
-        {"id": "terranova_well", "name": "Pozzo Sacro", "x": 62, "y": 82},
-        {"id": "terranova_dunes", "name": "Dune Eterne", "x": 48, "y": 88},
-        {"id": "terranova_temple", "name": "Tempio Sepolto", "x": 55, "y": 90}
+        {"id": "syria", "name": "Syria", "x": 84, "y": 48},
+        {"id": "antiochia", "name": "Antiochia", "x": 82, "y": 46},
+        {"id": "judaea", "name": "Judaea", "x": 82, "y": 56},
+        {"id": "hierusalem", "name": "Hierusalem", "x": 82, "y": 58},
+        {"id": "arabia_petraea", "name": "Arabia Petraea", "x": 84, "y": 62},
+        {"id": "damascus", "name": "Damascus", "x": 84, "y": 52},
+        {"id": "phoenicia", "name": "Phoenicia", "x": 82, "y": 52},
+        {"id": "cyprus", "name": "Cyprus", "x": 76, "y": 54},
+        {"id": "mesopotamia", "name": "Mesopotamia", "x": 90, "y": 48},
+        {"id": "petra", "name": "Petra", "x": 84, "y": 60}
       ]
     }
   },
   "state_borders": [
     {
-      "state1": "nordheim",
-      "state2": "valdoria",
-      "regions1": ["nordheim_pass", "nordheim_tower"],
-      "regions2": ["valdoria_gardens", "valdoria_fields"]
+      "state1": "italia",
+      "state2": "gallia",
+      "regions1": ["liguria", "corsica"],
+      "regions2": ["massilia", "gallia_narbonensis", "arelate"]
     },
     {
-      "state1": "nordheim",
-      "state2": "silvana",
-      "regions1": ["nordheim_mine", "nordheim_mountain"],
-      "regions2": ["silvana_elven", "silvana_grove"]
+      "state1": "italia",
+      "state2": "germania",
+      "regions1": ["venetia", "liguria"],
+      "regions2": ["raetia", "noricum"]
     },
     {
-      "state1": "valdoria",
-      "state2": "drakmoor",
-      "regions1": ["valdoria_harbor", "valdoria_temple"],
-      "regions2": ["drakmoor_wasteland", "drakmoor_fortress"]
+      "state1": "gallia",
+      "state2": "hispania",
+      "regions1": ["gallia_aquitania", "narbo", "tolosa"],
+      "regions2": ["hispania_tarraconensis", "tarraco"]
     },
     {
-      "state1": "silvana",
-      "state2": "meridia",
-      "regions1": ["silvana_border", "silvana_ancient"],
-      "regions2": ["meridia_capital", "meridia_vineyard"]
+      "state1": "gallia",
+      "state2": "britannia",
+      "regions1": ["gallia_belgica", "lutetia"],
+      "regions2": ["londinium", "venta"]
     },
     {
-      "state1": "valdoria",
-      "state2": "meridia",
-      "regions1": ["valdoria_bridge", "valdoria_fields"],
-      "regions2": ["meridia_hills", "meridia_road"]
+      "state1": "gallia",
+      "state2": "germania",
+      "regions1": ["gallia_belgica", "arelate"],
+      "regions2": ["germania_inferior", "colonia", "germania_superior"]
     },
     {
-      "state1": "meridia",
-      "state2": "azuris",
-      "regions1": ["meridia_port", "meridia_lighthouse"],
-      "regions2": ["azuris_main", "azuris_fishing"]
+      "state1": "germania",
+      "state2": "graecia",
+      "regions1": ["pannonia", "carnuntum"],
+      "regions2": ["dalmatia", "moesia"]
     },
     {
-      "state1": "azuris",
-      "state2": "umbria",
-      "regions1": ["azuris_secret", "azuris_palace"],
-      "regions2": ["umbria_tower", "umbria_lake"]
+      "state1": "italia",
+      "state2": "graecia",
+      "regions1": ["apulia", "calabria"],
+      "regions2": ["epirus", "dalmatia"]
     },
     {
-      "state1": "drakmoor",
-      "state2": "umbria",
-      "regions1": ["drakmoor_bridge", "drakmoor_mines"],
-      "regions2": ["umbria_mist", "umbria_castle"]
+      "state1": "italia",
+      "state2": "africa",
+      "regions1": ["sicilia", "sardinia"],
+      "regions2": ["carthago", "africa_proconsularis"]
     },
     {
-      "state1": "meridia",
-      "state2": "terranova",
-      "regions1": ["meridia_temple", "meridia_villa"],
-      "regions2": ["terranova_plains", "terranova_canyon"]
+      "state1": "hispania",
+      "state2": "africa",
+      "regions1": ["gades", "hispalis"],
+      "regions2": ["mauretania_tingitana"]
     },
     {
-      "state1": "azuris",
-      "state2": "terranova",
-      "regions1": ["azuris_shipyard", "azuris_palace"],
-      "regions2": ["terranova_oasis", "terranova_desert"]
+      "state1": "graecia",
+      "state2": "africa",
+      "regions1": ["creta", "sparta"],
+      "regions2": ["cyrenaica"]
     },
     {
-      "state1": "umbria",
-      "state2": "terranova",
-      "regions1": ["umbria_gate", "umbria_lake"],
-      "regions2": ["terranova_well", "terranova_ruins"]
+      "state1": "graecia",
+      "state2": "asia",
+      "regions1": ["byzantium", "thracia", "athenae"],
+      "regions2": ["bithynia", "asia_province", "pergamum"]
+    },
+    {
+      "state1": "africa",
+      "state2": "oriens",
+      "regions1": ["alexandria", "aegyptus"],
+      "regions2": ["judaea", "arabia_petraea"]
+    },
+    {
+      "state1": "asia",
+      "state2": "oriens",
+      "regions1": ["cilicia", "cappadocia"],
+      "regions2": ["syria", "antiochia", "cyprus"]
+    },
+    {
+      "state1": "graecia",
+      "state2": "oriens",
+      "regions1": ["creta"],
+      "regions2": ["cyprus"]
     }
   ],
-  "adjacency_distance": 12
+  "adjacency_distance": 10
 }

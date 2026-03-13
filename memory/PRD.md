@@ -15,9 +15,9 @@ Gioco misto tra Risiko e Trivial Pursuit con territori da conquistare. Il flusso
 
 ## Requisiti Core (Implementati)
 - [x] Multiplayer locale e online (2-8 giocatori)
-- [x] Mappa fantasy dinamica con 80 regioni in 8 stati
+- [x] Mappa Mediterraneo Antico con 90 regioni in 9 province (Italia, Gallia, Hispania, Britannia, Germania, Africa, Graecia, Asia Minor, Oriens)
 - [x] 2 modalità domande: cultura generale + scuola elementare
-- [x] Stile fantasy/Impero Romano
+- [x] Stile Impero Romano
 - [x] Autenticazione JWT
 - [x] Sistema turni con polling HTTP per aggiornamenti real-time
 - [x] Attacco basato su adiacenza territori
@@ -25,7 +25,7 @@ Gioco misto tra Risiko e Trivial Pursuit con territori da conquistare. Il flusso
 - [x] Domanda bonus a inizio turno
 - [x] Spostamento truppe a fine turno
 - [x] Sistema proposte domande da utenti
-- [x] Database 131+ domande trivia
+- [x] Database 206+ domande trivia
 
 ## Architettura
 - **Backend**: FastAPI + MongoDB + WebSocket
@@ -52,18 +52,17 @@ Gioco misto tra Risiko e Trivial Pursuit con territori da conquistare. Il flusso
 
 ## Miglioramenti (Marzo 2025)
 - [x] **Database domande ampliato**: Da 131 a 206 domande trivia (aggiunte categorie Cinema, Musica, Tecnologia, Natura, Animali, Matematica)
-- [x] **Refactoring mappa**: Dati della mappa fantasy spostati da hardcoded in server.py a file JSON separato (`/app/backend/data/fantasy_map.json`)
+- [x] **Refactoring mappa**: Dati della mappa spostati in file JSON separato (`/app/backend/data/fantasy_map.json`)
+- [x] **Nuova mappa Mediterraneo Antico**: Sostituita la mappa fantasy con una mappa realistica dell'Impero Romano con 90 territori in 9 province
 
 ## Backlog P0 (Priorità Alta)
 - [ ] Migliorare responsiveness su mobile
-- [ ] Aggiungere più domande al database
 
 ## Backlog P1 (Priorità Media)
 - [ ] Chat in-game
 - [ ] Statistiche giocatore dettagliate
 - [ ] Animazioni conquista territori
 - [ ] Suoni ed effetti
-- [ ] Refactoring: spostare dati mappa in file JSON separato
 
 ## Backlog P2 (Priorità Bassa)
 - [ ] Classifica globale

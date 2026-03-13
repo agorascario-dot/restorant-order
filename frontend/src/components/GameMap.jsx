@@ -2,27 +2,29 @@ import { useMemo } from "react";
 
 const PLAYER_COLORS = ["#C41E3A", "#1E90FF", "#228B22", "#FFD700", "#9932CC", "#FF8C00", "#00CED1", "#FF1493"];
 
-// Colori degli stati per lo sfondo
+// Colori delle regioni del Mediterraneo Antico
 const STATE_COLORS = {
-  nordheim: "#4A90D9",
-  valdoria: "#D4AF37", 
-  silvana: "#228B22",
-  drakmoor: "#8B0000",
-  meridia: "#FF8C00",
-  azuris: "#00CED1",
-  umbria: "#9932CC",
-  terranova: "#CD853F"
+  italia: "#C41E3A",
+  gallia: "#4A90D9", 
+  hispania: "#FF8C00",
+  britannia: "#228B22",
+  germania: "#8B4513",
+  africa: "#D4AF37",
+  graecia: "#9932CC",
+  asia: "#00CED1",
+  oriens: "#CD853F"
 };
 
 const STATE_NAMES = {
-  nordheim: "Nordheim",
-  valdoria: "Valdoria",
-  silvana: "Silvana",
-  drakmoor: "Drakmoor",
-  meridia: "Meridia",
-  azuris: "Azuris",
-  umbria: "Umbria",
-  terranova: "Terranova"
+  italia: "Italia",
+  gallia: "Gallia",
+  hispania: "Hispania",
+  britannia: "Britannia",
+  germania: "Germania",
+  africa: "Africa",
+  graecia: "Graecia",
+  asia: "Asia Minor",
+  oriens: "Oriens"
 };
 
 const GameMap = ({ territories, players, selectedTerritory, onTerritoryClick, currentPlayerId }) => {
@@ -58,9 +60,9 @@ const GameMap = ({ territories, players, selectedTerritory, onTerritoryClick, cu
   }, [territories]);
 
   return (
-    <div className="w-full map-container relative overflow-hidden bg-[#1a1a2e]" style={{ height: 'calc(100vh - 60px)' }}>
-      {/* Map Background Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0f0f1a] to-[#1a1a2e] pointer-events-none z-0" />
+    <div className="w-full map-container relative overflow-hidden bg-[#1a2a3a]" style={{ height: 'calc(100vh - 60px)' }}>
+      {/* Map Background Overlay - Mediterranean Sea color */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#1a3a4a] to-[#0f2a3a] pointer-events-none z-0" />
       
       {/* SVG Map */}
       <svg
@@ -68,44 +70,64 @@ const GameMap = ({ territories, players, selectedTerritory, onTerritoryClick, cu
         className="w-full h-full relative z-10"
         preserveAspectRatio="xMidYMid meet"
       >
-        {/* Background pattern */}
+        {/* Background pattern - Ancient map style */}
         <defs>
-          <pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse">
-            <path d="M 5 0 L 0 0 0 5" fill="none" stroke="#2a2a4a" strokeWidth="0.1" opacity="0.5"/>
+          <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse">
+            <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#2a4a5a" strokeWidth="0.1" opacity="0.3"/>
+          </pattern>
+          {/* Sea wave pattern */}
+          <pattern id="waves" width="8" height="4" patternUnits="userSpaceOnUse">
+            <path d="M0 2 Q2 0, 4 2 Q6 4, 8 2" fill="none" stroke="#1a4a6a" strokeWidth="0.2" opacity="0.3"/>
           </pattern>
         </defs>
+        
+        {/* Sea background */}
+        <rect width="100" height="100" fill="#1a3a4a" />
+        <rect width="100" height="100" fill="url(#waves)" />
         <rect width="100" height="100" fill="url(#grid)" />
 
-        {/* State background regions */}
+        {/* State background regions - Land masses */}
         {Object.entries(territoriesByState).map(([stateId, stateTerritories]) => {
           if (stateTerritories.length === 0) return null;
           const stateColor = STATE_COLORS[stateId] || "#333";
           
           // Calculate bounding box for state
-          const minX = Math.min(...stateTerritories.map(t => t.x)) - 5;
-          const maxX = Math.max(...stateTerritories.map(t => t.x)) + 5;
-          const minY = Math.min(...stateTerritories.map(t => t.y)) - 5;
-          const maxY = Math.max(...stateTerritories.map(t => t.y)) + 5;
+          const minX = Math.min(...stateTerritories.map(t => t.x)) - 4;
+          const maxX = Math.max(...stateTerritories.map(t => t.x)) + 4;
+          const minY = Math.min(...stateTerritories.map(t => t.y)) - 4;
+          const maxY = Math.max(...stateTerritories.map(t => t.y)) + 4;
           
           return (
             <g key={`state-bg-${stateId}`}>
+              {/* Land mass with parchment color */}
+              <rect
+                x={minX}
+                y={minY}
+                width={maxX - minX}
+                height={maxY - minY}
+                fill="#e8dcc4"
+                opacity="0.15"
+                rx="1"
+              />
+              {/* State color overlay */}
               <rect
                 x={minX}
                 y={minY}
                 width={maxX - minX}
                 height={maxY - minY}
                 fill={stateColor}
-                opacity="0.1"
-                rx="2"
+                opacity="0.08"
+                rx="1"
               />
               <text
                 x={(minX + maxX) / 2}
-                y={minY + 2}
+                y={minY + 2.5}
                 textAnchor="middle"
                 fill={stateColor}
-                fontSize="2"
+                fontSize="2.5"
                 fontWeight="bold"
-                opacity="0.6"
+                opacity="0.7"
+                style={{ fontFamily: 'Cinzel, serif' }}
               >
                 {STATE_NAMES[stateId] || stateId}
               </text>
@@ -226,8 +248,8 @@ const GameMap = ({ territories, players, selectedTerritory, onTerritoryClick, cu
 
       {/* State Legend */}
       <div className="absolute bottom-4 right-4 hud-panel p-3">
-        <h4 className="font-cinzel text-xs text-[#D4AF37] mb-2">Stati</h4>
-        <div className="grid grid-cols-2 gap-1">
+        <h4 className="font-cinzel text-xs text-[#D4AF37] mb-2">Regioni</h4>
+        <div className="grid grid-cols-3 gap-1">
           {Object.entries(STATE_NAMES).map(([id, name]) => (
             <div key={id} className="flex items-center gap-1 text-xs">
               <div 

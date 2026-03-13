@@ -15,9 +15,10 @@ Gioco misto tra Risiko e Trivial Pursuit con territori da conquistare. Il flusso
 
 ## Requisiti Core (Implementati)
 - [x] Multiplayer locale e online (2-8 giocatori)
-- [x] Mappa Mediterraneo Antico con 90 regioni in 9 province (Italia, Gallia, Hispania, Britannia, Germania, Africa, Graecia, Asia Minor, Oriens)
+- [x] **Mappa Mediterraneo Antico realistica** con 42 province come poligoni colorati (non più pallini)
+- [x] Province colorate interamente con il colore del giocatore proprietario
 - [x] 2 modalità domande: cultura generale + scuola elementare
-- [x] Stile Impero Romano
+- [x] Stile Impero Romano con titolo "MARE NOSTRUM"
 - [x] Autenticazione JWT
 - [x] Sistema turni con polling HTTP per aggiornamenti real-time
 - [x] Attacco basato su adiacenza territori
@@ -53,7 +54,12 @@ Gioco misto tra Risiko e Trivial Pursuit con territori da conquistare. Il flusso
 ## Miglioramenti (Marzo 2025)
 - [x] **Database domande ampliato**: Da 131 a 206 domande trivia (aggiunte categorie Cinema, Musica, Tecnologia, Natura, Animali, Matematica)
 - [x] **Refactoring mappa**: Dati della mappa spostati in file JSON separato (`/app/backend/data/fantasy_map.json`)
-- [x] **Nuova mappa Mediterraneo Antico**: Sostituita la mappa fantasy con una mappa realistica dell'Impero Romano con 90 territori in 9 province
+- [x] **Nuova mappa Mediterraneo Antico realistica**: 
+  - Province come poligoni SVG (non più pallini)
+  - Ogni provincia colorata interamente con il colore del giocatore
+  - 42 territori: Britannia, Hibernia, Gallia (Belgica, Lugdunensis, Aquitania, Narbonensis), Germania, Hispania (Tarraconensis, Lusitania, Baetica), Italia, Corsica, Sardinia, Sicilia, Africa, Graecia, Asia Minor, Oriens, etc.
+  - Titolo "MARE NOSTRUM" in cima alla mappa
+  - Sfondo blu mare Mediterraneo
 
 ## Backlog P0 (Priorità Alta)
 - [ ] Migliorare responsiveness su mobile

@@ -169,47 +169,19 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
 
 PLAYER_COLORS = ["#C41E3A", "#1E90FF", "#228B22", "#FFD700", "#9932CC", "#FF8C00", "#00CED1", "#FF1493"]
 
-# Load fantasy map data from JSON file
+# Load map data from JSON file
 import json
 import os
 
-def load_fantasy_map():
-    """Load fantasy map data from JSON file"""
+def load_map_data():
+    """Load Mediterranean map data from JSON file"""
     map_file = os.path.join(os.path.dirname(__file__), "data", "fantasy_map.json")
     with open(map_file, "r", encoding="utf-8") as f:
         return json.load(f)
 
-MAP_DATA = load_fantasy_map()
-FANTASY_STATES = MAP_DATA["states"]
-
-# Build adjacency map
-TERRITORY_ADJACENCIES = {}
-
-# Generate internal adjacencies for each state (regions are connected to nearby ones)
-for state_id, state_data in FANTASY_STATES.items():
-    regions = state_data["regions"]
-    for i, region in enumerate(regions):
-        adj = []
-        # Connect to nearby regions in the same state
-        for j, other in enumerate(regions):
-            if i != j:
-                # Calculate distance
-                dx = abs(region["x"] - other["x"])
-                dy = abs(region["y"] - other["y"])
-                if dx <= MAP_DATA.get("adjacency_distance", 12) and dy <= MAP_DATA.get("adjacency_distance", 12):
-                    adj.append(other["id"])
-        TERRITORY_ADJACENCIES[region["id"]] = adj
-
-# Add connections between bordering states
-for border in MAP_DATA["state_borders"]:
-    regions1 = border["regions1"]
-    regions2 = border["regions2"]
-    for r1 in regions1:
-        for r2 in regions2:
-            if r1 in TERRITORY_ADJACENCIES and r2 not in TERRITORY_ADJACENCIES[r1]:
-                TERRITORY_ADJACENCIES[r1].append(r2)
-            if r2 in TERRITORY_ADJACENCIES and r1 not in TERRITORY_ADJACENCIES[r2]:
-                TERRITORY_ADJACENCIES[r2].append(r1)
+MAP_DATA = load_map_data()
+TERRITORIES_DATA = MAP_DATA["territories"]
+TERRITORY_ADJACENCIES = MAP_DATA["adjacencies"]
 
 def get_adjacent_territories(territory_id: str, active_territories: List[str]) -> List[str]:
     """Get adjacent territories that are currently in play"""
@@ -217,36 +189,25 @@ def get_adjacent_territories(territory_id: str, active_territories: List[str]) -
     return [t for t in all_adjacent if t in active_territories]
 
 def generate_territories(num_players: int) -> List[Dict]:
-    """Generate fantasy territories based on player count"""
+    """Generate territories based on player count"""
     all_territories = []
     
-    # Collect all regions from all states
-    for state_id, state_data in FANTASY_STATES.items():
-        for region in state_data["regions"]:
-            all_territories.append({
-                "id": region["id"],
-                "name": region["name"],
-                "state": state_id,
-                "state_name": state_data["name"],
-                "state_color": state_data["color"],
-                "x": region["x"],
-                "y": region["y"]
-            })
+    # Collect all territories
+    for territory_id, territory_data in TERRITORIES_DATA.items():
+        all_territories.append({
+            "id": territory_id,
+            "name": territory_data["name"],
+            "path": territory_data["path"],
+            "labelX": territory_data["labelX"],
+            "labelY": territory_data["labelY"]
+        })
     
-    # Scale territories based on players (min 10 per player, max 80)
+    # Scale territories based on players (min 10 per player, max total)
     territories_per_player = 10
-    total_territories = min(num_players * territories_per_player, 80)
+    total_territories = min(num_players * territories_per_player, len(all_territories))
     
-    # Select territories - try to pick evenly from each state
-    selected = []
-    states_list = list(FANTASY_STATES.keys())
-    regions_per_state = total_territories // 8
-    extra = total_territories % 8
-    
-    for i, state_id in enumerate(states_list):
-        state_regions = [t for t in all_territories if t["state"] == state_id]
-        count = regions_per_state + (1 if i < extra else 0)
-        selected.extend(state_regions[:count])
+    # Select territories
+    selected = all_territories[:total_territories]
     
     # Get list of active territory IDs
     active_ids = [t["id"] for t in selected]
@@ -255,12 +216,11 @@ def generate_territories(num_players: int) -> List[Dict]:
         {
             "id": t["id"],
             "name": t["name"],
-            "state": t["state"],
-            "state_name": t["state_name"],
+            "path": t["path"],
+            "labelX": t["labelX"],
+            "labelY": t["labelY"],
             "owner_id": None,
             "troops": 1,
-            "x": t["x"],
-            "y": t["y"],
             "adjacent": get_adjacent_territories(t["id"], active_ids)
         }
         for t in selected

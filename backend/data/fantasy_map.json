@@ -1,237 +1,303 @@
 {
   "map_name": "Mediterraneo Antico",
   "map_theme": "roman_empire",
-  "states": {
-    "italia": {
-      "name": "Italia",
-      "color": "#C41E3A",
-      "regions": [
-        {"id": "roma", "name": "Roma", "x": 47, "y": 38},
-        {"id": "latium", "name": "Latium", "x": 49, "y": 42},
-        {"id": "campania", "name": "Campania", "x": 51, "y": 46},
-        {"id": "apulia", "name": "Apulia", "x": 55, "y": 44},
-        {"id": "calabria", "name": "Calabria", "x": 53, "y": 50},
-        {"id": "sicilia", "name": "Sicilia", "x": 49, "y": 54},
-        {"id": "sardinia", "name": "Sardinia", "x": 40, "y": 48},
-        {"id": "corsica", "name": "Corsica", "x": 40, "y": 40},
-        {"id": "venetia", "name": "Venetia", "x": 48, "y": 30},
-        {"id": "liguria", "name": "Liguria", "x": 42, "y": 34}
-      ]
-    },
-    "gallia": {
-      "name": "Gallia",
-      "color": "#4A90D9",
-      "regions": [
-        {"id": "gallia_narbonensis", "name": "Narbonensis", "x": 32, "y": 38},
-        {"id": "gallia_lugdunensis", "name": "Lugdunensis", "x": 28, "y": 30},
-        {"id": "gallia_aquitania", "name": "Aquitania", "x": 22, "y": 36},
-        {"id": "gallia_belgica", "name": "Belgica", "x": 32, "y": 22},
-        {"id": "massilia", "name": "Massilia", "x": 35, "y": 40},
-        {"id": "lutetia", "name": "Lutetia", "x": 28, "y": 24},
-        {"id": "burdigala", "name": "Burdigala", "x": 20, "y": 32},
-        {"id": "narbo", "name": "Narbo", "x": 28, "y": 40},
-        {"id": "tolosa", "name": "Tolosa", "x": 24, "y": 40},
-        {"id": "arelate", "name": "Arelate", "x": 34, "y": 36}
-      ]
-    },
-    "hispania": {
-      "name": "Hispania",
-      "color": "#FF8C00",
-      "regions": [
-        {"id": "hispania_tarraconensis", "name": "Tarraconensis", "x": 18, "y": 42},
-        {"id": "hispania_baetica", "name": "Baetica", "x": 10, "y": 52},
-        {"id": "lusitania", "name": "Lusitania", "x": 6, "y": 46},
-        {"id": "carthago_nova", "name": "Carthago Nova", "x": 14, "y": 50},
-        {"id": "tarraco", "name": "Tarraco", "x": 20, "y": 44},
-        {"id": "caesaraugusta", "name": "Caesaraugusta", "x": 16, "y": 44},
-        {"id": "emerita", "name": "Emerita Augusta", "x": 8, "y": 50},
-        {"id": "corduba", "name": "Corduba", "x": 12, "y": 52},
-        {"id": "gades", "name": "Gades", "x": 8, "y": 56},
-        {"id": "hispalis", "name": "Hispalis", "x": 10, "y": 54}
-      ]
-    },
+  "viewBox": "0 0 1000 600",
+  "territories": {
     "britannia": {
       "name": "Britannia",
-      "color": "#228B22",
-      "regions": [
-        {"id": "londinium", "name": "Londinium", "x": 28, "y": 14},
-        {"id": "eboracum", "name": "Eboracum", "x": 28, "y": 10},
-        {"id": "camulodunum", "name": "Camulodunum", "x": 30, "y": 14},
-        {"id": "aquae_sulis", "name": "Aquae Sulis", "x": 26, "y": 16},
-        {"id": "deva", "name": "Deva", "x": 24, "y": 12},
-        {"id": "lindum", "name": "Lindum", "x": 28, "y": 12},
-        {"id": "isca", "name": "Isca", "x": 22, "y": 16},
-        {"id": "venta", "name": "Venta", "x": 30, "y": 16},
-        {"id": "caledonia", "name": "Caledonia", "x": 26, "y": 6},
-        {"id": "hadrians_wall", "name": "Vallo di Adriano", "x": 26, "y": 8}
-      ]
+      "path": "M 180 50 L 220 45 L 240 60 L 250 90 L 245 120 L 230 140 L 200 145 L 170 130 L 160 100 L 165 70 Z",
+      "labelX": 205,
+      "labelY": 95
     },
-    "germania": {
-      "name": "Germania",
-      "color": "#8B4513",
-      "regions": [
-        {"id": "germania_superior", "name": "Germania Superior", "x": 38, "y": 26},
-        {"id": "germania_inferior", "name": "Germania Inferior", "x": 36, "y": 20},
-        {"id": "colonia", "name": "Colonia", "x": 36, "y": 22},
-        {"id": "mogontiacum", "name": "Mogontiacum", "x": 38, "y": 24},
-        {"id": "augusta_vindelicorum", "name": "Augusta Vindelicorum", "x": 42, "y": 26},
-        {"id": "raetia", "name": "Raetia", "x": 44, "y": 28},
-        {"id": "noricum", "name": "Noricum", "x": 48, "y": 26},
-        {"id": "pannonia", "name": "Pannonia", "x": 52, "y": 28},
-        {"id": "vindobona", "name": "Vindobona", "x": 50, "y": 26},
-        {"id": "carnuntum", "name": "Carnuntum", "x": 52, "y": 26}
-      ]
+    "hibernia": {
+      "name": "Hibernia",
+      "path": "M 120 60 L 150 55 L 160 75 L 155 100 L 140 110 L 115 105 L 105 85 L 110 65 Z",
+      "labelX": 135,
+      "labelY": 82
     },
-    "africa": {
-      "name": "Africa",
-      "color": "#D4AF37",
-      "regions": [
-        {"id": "carthago", "name": "Carthago", "x": 44, "y": 58},
-        {"id": "numidia", "name": "Numidia", "x": 38, "y": 60},
-        {"id": "mauretania_tingitana", "name": "Mauretania Tingitana", "x": 10, "y": 62},
-        {"id": "mauretania_caesariensis", "name": "Mauretania Caesariensis", "x": 28, "y": 62},
-        {"id": "africa_proconsularis", "name": "Africa Proconsularis", "x": 48, "y": 60},
-        {"id": "leptis_magna", "name": "Leptis Magna", "x": 54, "y": 64},
-        {"id": "cyrenaica", "name": "Cyrenaica", "x": 62, "y": 66},
-        {"id": "alexandria", "name": "Alexandria", "x": 72, "y": 64},
-        {"id": "aegyptus", "name": "Aegyptus", "x": 76, "y": 68},
-        {"id": "memphis", "name": "Memphis", "x": 74, "y": 72}
-      ]
+    "gallia_belgica": {
+      "name": "Gallia Belgica",
+      "path": "M 260 130 L 300 125 L 330 140 L 340 170 L 320 190 L 280 195 L 255 175 L 250 150 Z",
+      "labelX": 295,
+      "labelY": 160
     },
-    "graecia": {
-      "name": "Graecia",
-      "color": "#9932CC",
-      "regions": [
-        {"id": "achaea", "name": "Achaea", "x": 60, "y": 46},
-        {"id": "macedonia", "name": "Macedonia", "x": 58, "y": 38},
-        {"id": "thracia", "name": "Thracia", "x": 64, "y": 34},
-        {"id": "moesia", "name": "Moesia", "x": 58, "y": 32},
-        {"id": "dalmatia", "name": "Dalmatia", "x": 54, "y": 34},
-        {"id": "epirus", "name": "Epirus", "x": 58, "y": 42},
-        {"id": "athenae", "name": "Athenae", "x": 62, "y": 48},
-        {"id": "sparta", "name": "Sparta", "x": 60, "y": 50},
-        {"id": "creta", "name": "Creta", "x": 64, "y": 56},
-        {"id": "byzantium", "name": "Byzantium", "x": 68, "y": 36}
-      ]
+    "gallia_lugdunensis": {
+      "name": "Gallia Lugdunensis",
+      "path": "M 200 160 L 255 150 L 280 195 L 270 230 L 230 245 L 190 230 L 175 195 L 180 165 Z",
+      "labelX": 225,
+      "labelY": 200
+    },
+    "gallia_aquitania": {
+      "name": "Gallia Aquitania",
+      "path": "M 150 230 L 190 230 L 230 245 L 235 290 L 210 320 L 160 315 L 130 280 L 135 245 Z",
+      "labelX": 185,
+      "labelY": 275
+    },
+    "gallia_narbonensis": {
+      "name": "Gallia Narbonensis",
+      "path": "M 230 245 L 270 230 L 310 250 L 320 290 L 290 315 L 250 310 L 235 290 Z",
+      "labelX": 275,
+      "labelY": 275
+    },
+    "germania_superior": {
+      "name": "Germania Superior",
+      "path": "M 330 140 L 380 135 L 400 160 L 395 195 L 365 210 L 340 200 L 320 190 L 325 155 Z",
+      "labelX": 360,
+      "labelY": 175
+    },
+    "germania_inferior": {
+      "name": "Germania Inferior",
+      "path": "M 300 125 L 330 120 L 360 130 L 380 135 L 330 140 L 300 125 Z",
+      "labelX": 335,
+      "labelY": 130
+    },
+    "raetia": {
+      "name": "Raetia",
+      "path": "M 395 195 L 430 185 L 455 200 L 450 230 L 420 245 L 390 235 L 385 210 Z",
+      "labelX": 420,
+      "labelY": 215
+    },
+    "noricum": {
+      "name": "Noricum",
+      "path": "M 455 200 L 500 190 L 530 210 L 525 245 L 490 260 L 450 250 L 450 230 Z",
+      "labelX": 490,
+      "labelY": 225
+    },
+    "pannonia": {
+      "name": "Pannonia",
+      "path": "M 530 210 L 580 200 L 610 230 L 600 270 L 560 285 L 520 270 L 525 245 Z",
+      "labelX": 560,
+      "labelY": 245
+    },
+    "dalmatia": {
+      "name": "Dalmatia",
+      "path": "M 490 260 L 520 270 L 560 285 L 555 320 L 520 340 L 485 325 L 475 295 L 480 270 Z",
+      "labelX": 520,
+      "labelY": 300
+    },
+    "italia_nord": {
+      "name": "Italia Settentrionale",
+      "path": "M 390 235 L 420 245 L 450 250 L 475 270 L 470 300 L 440 310 L 400 300 L 380 270 L 375 245 Z",
+      "labelX": 425,
+      "labelY": 275
+    },
+    "italia_centro": {
+      "name": "Italia Centrale",
+      "path": "M 440 310 L 470 300 L 485 325 L 495 360 L 480 390 L 450 395 L 430 370 L 425 340 Z",
+      "labelX": 458,
+      "labelY": 355
+    },
+    "italia_sud": {
+      "name": "Italia Meridionale",
+      "path": "M 480 390 L 510 385 L 535 410 L 530 445 L 500 465 L 465 450 L 455 420 L 465 395 Z",
+      "labelX": 495,
+      "labelY": 425
+    },
+    "sicilia": {
+      "name": "Sicilia",
+      "path": "M 455 470 L 495 465 L 520 480 L 515 510 L 480 520 L 450 505 L 445 480 Z",
+      "labelX": 482,
+      "labelY": 492
+    },
+    "sardinia": {
+      "name": "Sardinia",
+      "path": "M 365 380 L 390 375 L 400 400 L 395 440 L 375 455 L 355 445 L 350 410 L 355 385 Z",
+      "labelX": 375,
+      "labelY": 415
+    },
+    "corsica": {
+      "name": "Corsica",
+      "path": "M 380 310 L 400 305 L 410 330 L 405 360 L 390 370 L 375 360 L 370 335 Z",
+      "labelX": 390,
+      "labelY": 340
+    },
+    "hispania_tarraconensis": {
+      "name": "Hispania Tarraconensis",
+      "path": "M 100 250 L 160 240 L 210 260 L 230 300 L 200 340 L 140 350 L 90 320 L 80 280 Z",
+      "labelX": 155,
+      "labelY": 295
+    },
+    "hispania_lusitania": {
+      "name": "Lusitania",
+      "path": "M 40 300 L 80 280 L 90 320 L 85 370 L 55 395 L 25 380 L 20 340 L 30 310 Z",
+      "labelX": 55,
+      "labelY": 345
+    },
+    "hispania_baetica": {
+      "name": "Baetica",
+      "path": "M 55 395 L 85 370 L 140 380 L 160 420 L 130 455 L 80 460 L 50 435 L 45 405 Z",
+      "labelX": 105,
+      "labelY": 420
+    },
+    "mauretania_tingitana": {
+      "name": "Mauretania Tingitana",
+      "path": "M 50 480 L 100 470 L 130 490 L 125 530 L 90 550 L 50 545 L 35 515 L 40 490 Z",
+      "labelX": 85,
+      "labelY": 510
+    },
+    "mauretania_caesariensis": {
+      "name": "Mauretania Caesariensis",
+      "path": "M 130 490 L 200 480 L 260 495 L 255 540 L 200 555 L 140 545 L 125 530 Z",
+      "labelX": 195,
+      "labelY": 520
+    },
+    "numidia": {
+      "name": "Numidia",
+      "path": "M 260 495 L 340 485 L 390 505 L 385 550 L 330 565 L 270 555 L 255 540 Z",
+      "labelX": 325,
+      "labelY": 525
+    },
+    "africa_proconsularis": {
+      "name": "Africa Proconsularis",
+      "path": "M 390 505 L 460 490 L 510 510 L 505 555 L 450 575 L 395 560 L 385 550 Z",
+      "labelX": 450,
+      "labelY": 535
+    },
+    "cyrenaica": {
+      "name": "Cyrenaica",
+      "path": "M 510 510 L 590 495 L 640 520 L 635 565 L 575 585 L 515 570 L 505 555 Z",
+      "labelX": 575,
+      "labelY": 540
+    },
+    "aegyptus": {
+      "name": "Aegyptus",
+      "path": "M 640 520 L 710 500 L 750 530 L 760 580 L 720 600 L 660 595 L 635 565 Z",
+      "labelX": 700,
+      "labelY": 555
+    },
+    "moesia": {
+      "name": "Moesia",
+      "path": "M 580 200 L 650 190 L 700 215 L 695 260 L 650 280 L 600 270 L 585 240 Z",
+      "labelX": 640,
+      "labelY": 235
+    },
+    "thracia": {
+      "name": "Thracia",
+      "path": "M 650 280 L 695 260 L 740 280 L 750 320 L 720 350 L 670 345 L 645 315 Z",
+      "labelX": 695,
+      "labelY": 310
+    },
+    "macedonia": {
+      "name": "Macedonia",
+      "path": "M 560 285 L 600 270 L 650 280 L 645 315 L 610 340 L 565 335 L 555 310 Z",
+      "labelX": 605,
+      "labelY": 305
+    },
+    "achaea": {
+      "name": "Achaea",
+      "path": "M 565 335 L 610 340 L 640 370 L 630 410 L 590 430 L 550 415 L 540 375 L 550 345 Z",
+      "labelX": 590,
+      "labelY": 380
+    },
+    "creta": {
+      "name": "Creta",
+      "path": "M 590 460 L 660 455 L 690 470 L 685 495 L 640 505 L 585 500 L 575 480 Z",
+      "labelX": 635,
+      "labelY": 480
     },
     "asia": {
-      "name": "Asia Minor",
-      "color": "#00CED1",
-      "regions": [
-        {"id": "asia_province", "name": "Asia", "x": 72, "y": 42},
-        {"id": "bithynia", "name": "Bithynia", "x": 70, "y": 36},
-        {"id": "galatia", "name": "Galatia", "x": 76, "y": 40},
-        {"id": "cappadocia", "name": "Cappadocia", "x": 82, "y": 42},
-        {"id": "cilicia", "name": "Cilicia", "x": 78, "y": 48},
-        {"id": "ephesus", "name": "Ephesus", "x": 70, "y": 44},
-        {"id": "pontus", "name": "Pontus", "x": 80, "y": 34},
-        {"id": "lycia", "name": "Lycia", "x": 72, "y": 50},
-        {"id": "pamphylia", "name": "Pamphylia", "x": 74, "y": 48},
-        {"id": "pergamum", "name": "Pergamum", "x": 70, "y": 40}
-      ]
+      "name": "Asia",
+      "path": "M 720 350 L 770 335 L 810 360 L 805 400 L 765 420 L 720 410 L 705 380 Z",
+      "labelX": 760,
+      "labelY": 380
     },
-    "oriens": {
-      "name": "Oriens",
-      "color": "#CD853F",
-      "regions": [
-        {"id": "syria", "name": "Syria", "x": 84, "y": 48},
-        {"id": "antiochia", "name": "Antiochia", "x": 82, "y": 46},
-        {"id": "judaea", "name": "Judaea", "x": 82, "y": 56},
-        {"id": "hierusalem", "name": "Hierusalem", "x": 82, "y": 58},
-        {"id": "arabia_petraea", "name": "Arabia Petraea", "x": 84, "y": 62},
-        {"id": "damascus", "name": "Damascus", "x": 84, "y": 52},
-        {"id": "phoenicia", "name": "Phoenicia", "x": 82, "y": 52},
-        {"id": "cyprus", "name": "Cyprus", "x": 76, "y": 54},
-        {"id": "mesopotamia", "name": "Mesopotamia", "x": 90, "y": 48},
-        {"id": "petra", "name": "Petra", "x": 84, "y": 60}
-      ]
+    "bithynia": {
+      "name": "Bithynia",
+      "path": "M 740 280 L 800 265 L 840 290 L 835 330 L 795 345 L 750 335 L 740 310 Z",
+      "labelX": 790,
+      "labelY": 305
+    },
+    "galatia": {
+      "name": "Galatia",
+      "path": "M 810 360 L 860 345 L 900 370 L 895 410 L 855 430 L 810 420 L 800 390 Z",
+      "labelX": 850,
+      "labelY": 385
+    },
+    "cappadocia": {
+      "name": "Cappadocia",
+      "path": "M 860 345 L 920 330 L 960 360 L 955 400 L 910 420 L 860 410 L 855 375 Z",
+      "labelX": 910,
+      "labelY": 375
+    },
+    "pontus": {
+      "name": "Pontus",
+      "path": "M 840 290 L 900 275 L 950 300 L 945 340 L 900 355 L 850 345 L 835 315 Z",
+      "labelX": 895,
+      "labelY": 320
+    },
+    "cilicia": {
+      "name": "Cilicia",
+      "path": "M 805 400 L 855 430 L 870 470 L 840 500 L 790 495 L 760 465 L 770 430 Z",
+      "labelX": 815,
+      "labelY": 460
+    },
+    "syria": {
+      "name": "Syria",
+      "path": "M 870 470 L 920 455 L 960 480 L 955 530 L 910 550 L 860 535 L 855 500 Z",
+      "labelX": 910,
+      "labelY": 500
+    },
+    "judaea": {
+      "name": "Judaea",
+      "path": "M 790 495 L 840 500 L 860 535 L 850 575 L 810 590 L 770 575 L 765 540 L 775 510 Z",
+      "labelX": 815,
+      "labelY": 545
+    },
+    "arabia_petraea": {
+      "name": "Arabia Petraea",
+      "path": "M 810 590 L 850 575 L 900 585 L 920 600 L 880 600 L 830 600 Z",
+      "labelX": 865,
+      "labelY": 592
+    },
+    "cyprus": {
+      "name": "Cyprus",
+      "path": "M 750 440 L 790 435 L 810 455 L 800 480 L 760 485 L 740 465 Z",
+      "labelX": 775,
+      "labelY": 460
     }
   },
-  "state_borders": [
-    {
-      "state1": "italia",
-      "state2": "gallia",
-      "regions1": ["liguria", "corsica"],
-      "regions2": ["massilia", "gallia_narbonensis", "arelate"]
-    },
-    {
-      "state1": "italia",
-      "state2": "germania",
-      "regions1": ["venetia", "liguria"],
-      "regions2": ["raetia", "noricum"]
-    },
-    {
-      "state1": "gallia",
-      "state2": "hispania",
-      "regions1": ["gallia_aquitania", "narbo", "tolosa"],
-      "regions2": ["hispania_tarraconensis", "tarraco"]
-    },
-    {
-      "state1": "gallia",
-      "state2": "britannia",
-      "regions1": ["gallia_belgica", "lutetia"],
-      "regions2": ["londinium", "venta"]
-    },
-    {
-      "state1": "gallia",
-      "state2": "germania",
-      "regions1": ["gallia_belgica", "arelate"],
-      "regions2": ["germania_inferior", "colonia", "germania_superior"]
-    },
-    {
-      "state1": "germania",
-      "state2": "graecia",
-      "regions1": ["pannonia", "carnuntum"],
-      "regions2": ["dalmatia", "moesia"]
-    },
-    {
-      "state1": "italia",
-      "state2": "graecia",
-      "regions1": ["apulia", "calabria"],
-      "regions2": ["epirus", "dalmatia"]
-    },
-    {
-      "state1": "italia",
-      "state2": "africa",
-      "regions1": ["sicilia", "sardinia"],
-      "regions2": ["carthago", "africa_proconsularis"]
-    },
-    {
-      "state1": "hispania",
-      "state2": "africa",
-      "regions1": ["gades", "hispalis"],
-      "regions2": ["mauretania_tingitana"]
-    },
-    {
-      "state1": "graecia",
-      "state2": "africa",
-      "regions1": ["creta", "sparta"],
-      "regions2": ["cyrenaica"]
-    },
-    {
-      "state1": "graecia",
-      "state2": "asia",
-      "regions1": ["byzantium", "thracia", "athenae"],
-      "regions2": ["bithynia", "asia_province", "pergamum"]
-    },
-    {
-      "state1": "africa",
-      "state2": "oriens",
-      "regions1": ["alexandria", "aegyptus"],
-      "regions2": ["judaea", "arabia_petraea"]
-    },
-    {
-      "state1": "asia",
-      "state2": "oriens",
-      "regions1": ["cilicia", "cappadocia"],
-      "regions2": ["syria", "antiochia", "cyprus"]
-    },
-    {
-      "state1": "graecia",
-      "state2": "oriens",
-      "regions1": ["creta"],
-      "regions2": ["cyprus"]
-    }
-  ],
-  "adjacency_distance": 10
+  "adjacencies": {
+    "britannia": ["hibernia", "gallia_belgica", "gallia_lugdunensis"],
+    "hibernia": ["britannia"],
+    "gallia_belgica": ["britannia", "gallia_lugdunensis", "germania_inferior", "germania_superior"],
+    "gallia_lugdunensis": ["britannia", "gallia_belgica", "gallia_aquitania", "gallia_narbonensis", "germania_superior"],
+    "gallia_aquitania": ["gallia_lugdunensis", "gallia_narbonensis", "hispania_tarraconensis"],
+    "gallia_narbonensis": ["gallia_lugdunensis", "gallia_aquitania", "hispania_tarraconensis", "corsica", "italia_nord"],
+    "germania_inferior": ["gallia_belgica", "germania_superior"],
+    "germania_superior": ["gallia_belgica", "gallia_lugdunensis", "germania_inferior", "raetia"],
+    "raetia": ["germania_superior", "noricum", "italia_nord"],
+    "noricum": ["raetia", "pannonia", "dalmatia", "italia_nord"],
+    "pannonia": ["noricum", "dalmatia", "moesia"],
+    "dalmatia": ["noricum", "pannonia", "italia_centro", "moesia", "macedonia"],
+    "italia_nord": ["gallia_narbonensis", "raetia", "noricum", "italia_centro", "corsica"],
+    "italia_centro": ["italia_nord", "dalmatia", "italia_sud", "corsica", "sardinia"],
+    "italia_sud": ["italia_centro", "sicilia"],
+    "sicilia": ["italia_sud", "sardinia", "africa_proconsularis"],
+    "sardinia": ["italia_centro", "sicilia", "corsica", "africa_proconsularis", "numidia"],
+    "corsica": ["gallia_narbonensis", "italia_nord", "italia_centro", "sardinia"],
+    "hispania_tarraconensis": ["gallia_aquitania", "gallia_narbonensis", "hispania_lusitania", "hispania_baetica"],
+    "hispania_lusitania": ["hispania_tarraconensis", "hispania_baetica"],
+    "hispania_baetica": ["hispania_tarraconensis", "hispania_lusitania", "mauretania_tingitana"],
+    "mauretania_tingitana": ["hispania_baetica", "mauretania_caesariensis"],
+    "mauretania_caesariensis": ["mauretania_tingitana", "numidia"],
+    "numidia": ["mauretania_caesariensis", "sardinia", "africa_proconsularis"],
+    "africa_proconsularis": ["numidia", "sicilia", "sardinia", "cyrenaica"],
+    "cyrenaica": ["africa_proconsularis", "aegyptus", "creta"],
+    "aegyptus": ["cyrenaica", "judaea", "arabia_petraea"],
+    "moesia": ["pannonia", "dalmatia", "thracia", "macedonia"],
+    "thracia": ["moesia", "macedonia", "bithynia"],
+    "macedonia": ["dalmatia", "moesia", "thracia", "achaea"],
+    "achaea": ["macedonia", "creta", "asia"],
+    "creta": ["achaea", "cyrenaica", "asia", "cyprus"],
+    "asia": ["achaea", "creta", "bithynia", "galatia", "cilicia", "cyprus"],
+    "bithynia": ["thracia", "asia", "galatia", "pontus"],
+    "galatia": ["asia", "bithynia", "cappadocia", "pontus", "cilicia"],
+    "cappadocia": ["galatia", "pontus", "cilicia", "syria"],
+    "pontus": ["bithynia", "galatia", "cappadocia"],
+    "cilicia": ["asia", "galatia", "cappadocia", "syria", "cyprus"],
+    "syria": ["cappadocia", "cilicia", "judaea", "arabia_petraea"],
+    "judaea": ["syria", "aegyptus", "arabia_petraea"],
+    "arabia_petraea": ["syria", "judaea", "aegyptus"],
+    "cyprus": ["creta", "asia", "cilicia"]
+  }
 }
